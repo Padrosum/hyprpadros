@@ -1,0 +1,2083 @@
+{
+ "surum": "v0.57.2",
+ "ayarlar": {
+  "general:border_size": {
+   "tur": "int",
+   "varsayilan": 1,
+   "en_az": 0,
+   "en_cok": 20
+  },
+  "general:gaps_in": {
+   "tur": "cssgap",
+   "varsayilan": 5
+  },
+  "general:gaps_out": {
+   "tur": "cssgap",
+   "varsayilan": 20
+  },
+  "general:float_gaps": {
+   "tur": "cssgap",
+   "varsayilan": 0
+  },
+  "general:gaps_workspaces": {
+   "tur": "int",
+   "varsayilan": 0,
+   "en_az": 0,
+   "en_cok": 100
+  },
+  "general:col.inactive_border": {
+   "tur": "gradient",
+   "varsayilan": "0xff444444"
+  },
+  "general:col.active_border": {
+   "tur": "gradient",
+   "varsayilan": "0xffffffff"
+  },
+  "general:col.nogroup_border": {
+   "tur": "gradient",
+   "varsayilan": "0xffffaaff"
+  },
+  "general:col.nogroup_border_active": {
+   "tur": "gradient",
+   "varsayilan": "0xffff00ff"
+  },
+  "general:layout": {
+   "tur": "string",
+   "varsayilan": "dwindle"
+  },
+  "general:no_focus_fallback": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "general:resize_on_border": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "general:extend_border_grab_area": {
+   "tur": "int",
+   "varsayilan": 15,
+   "en_az": 0,
+   "en_cok": 100
+  },
+  "general:hover_icon_on_border": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "general:allow_tearing": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "general:resize_corner": {
+   "tur": "choice",
+   "varsayilan": 0,
+   "secenekler": [
+    "disable",
+    "top_left",
+    "top_right",
+    "bottom_right",
+    "bottom_left"
+   ]
+  },
+  "general:snap:enabled": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "general:snap:window_gap": {
+   "tur": "int",
+   "varsayilan": 10,
+   "en_az": 0,
+   "en_cok": 100
+  },
+  "general:snap:monitor_gap": {
+   "tur": "int",
+   "varsayilan": 10,
+   "en_az": 0,
+   "en_cok": 100
+  },
+  "general:snap:border_overlap": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "general:snap:respect_gaps": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "general:modal_parent_blocking": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "general:locale": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "decoration:rounding": {
+   "tur": "int",
+   "varsayilan": 0,
+   "en_az": 0,
+   "en_cok": 100
+  },
+  "decoration:rounding_power": {
+   "tur": "float",
+   "varsayilan": 2.0,
+   "en_az": 1,
+   "en_cok": 10
+  },
+  "decoration:active_opacity": {
+   "tur": "float",
+   "varsayilan": 1.0,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:inactive_opacity": {
+   "tur": "float",
+   "varsayilan": 1.0,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:fullscreen_opacity": {
+   "tur": "float",
+   "varsayilan": 1.0,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:shadow:enabled": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "decoration:shadow:range": {
+   "tur": "int",
+   "varsayilan": 4,
+   "en_az": 0,
+   "en_cok": 100
+  },
+  "decoration:shadow:render_power": {
+   "tur": "int",
+   "varsayilan": 3,
+   "en_az": 1,
+   "en_cok": 4
+  },
+  "decoration:shadow:sharp": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "decoration:shadow:color": {
+   "tur": "gradient",
+   "varsayilan": "0xee1a1a1a"
+  },
+  "decoration:shadow:color_inactive": {
+   "tur": "gradient",
+   "varsayilan": ""
+  },
+  "decoration:shadow:offset": {
+   "tur": "vec2",
+   "varsayilan": [
+    0.0,
+    0.0
+   ]
+  },
+  "decoration:shadow:scale": {
+   "tur": "float",
+   "varsayilan": 1.0,
+   "en_az": 0.01,
+   "en_cok": 2
+  },
+  "decoration:glow:enabled": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "decoration:glow:range": {
+   "tur": "int",
+   "varsayilan": 10,
+   "en_az": 0,
+   "en_cok": 100
+  },
+  "decoration:glow:render_power": {
+   "tur": "int",
+   "varsayilan": 3,
+   "en_az": 1,
+   "en_cok": 4
+  },
+  "decoration:glow:color": {
+   "tur": "gradient",
+   "varsayilan": "0xee33ccff"
+  },
+  "decoration:glow:color_inactive": {
+   "tur": "gradient",
+   "varsayilan": ""
+  },
+  "decoration:dim_modal": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "decoration:dim_inactive": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "decoration:dim_strength": {
+   "tur": "float",
+   "varsayilan": 0.5,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:dim_special": {
+   "tur": "float",
+   "varsayilan": 0.2,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:dim_around": {
+   "tur": "float",
+   "varsayilan": 0.4,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:screen_shader": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "decoration:border_part_of_window": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "decoration:blur:enabled": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "decoration:blur:variant": {
+   "tur": "choice",
+   "varsayilan": 0,
+   "secenekler": [
+    "kawase",
+    "frost",
+    "ripple",
+    "drops",
+    "water",
+    "fluid_jar",
+    "prism",
+    "heat_shimmer",
+    "acrylic",
+    "aurora",
+    "haze"
+   ]
+  },
+  "decoration:blur:size": {
+   "tur": "int",
+   "varsayilan": 8,
+   "en_az": 0,
+   "en_cok": 100
+  },
+  "decoration:blur:passes": {
+   "tur": "int",
+   "varsayilan": 1,
+   "en_az": 0,
+   "en_cok": 10
+  },
+  "decoration:blur:ignore_opacity": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "decoration:blur:new_optimizations": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "decoration:blur:xray": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "decoration:blur:proportional": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "decoration:blur:noise": {
+   "tur": "float",
+   "varsayilan": 0.0117,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:blur:contrast": {
+   "tur": "float",
+   "varsayilan": 0.8916,
+   "en_az": 0,
+   "en_cok": 2
+  },
+  "decoration:blur:brightness": {
+   "tur": "float",
+   "varsayilan": 1.0,
+   "en_az": 0,
+   "en_cok": 2
+  },
+  "decoration:blur:vibrancy": {
+   "tur": "float",
+   "varsayilan": 0.1696,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:blur:vibrancy_darkness": {
+   "tur": "float",
+   "varsayilan": 0.0,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:blur:special": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "decoration:blur:popups": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "decoration:blur:popups_ignorealpha": {
+   "tur": "float",
+   "varsayilan": 0.2,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:blur:input_methods": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "decoration:blur:input_methods_ignorealpha": {
+   "tur": "float",
+   "varsayilan": 0.2,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:blur:glass:refraction": {
+   "tur": "float",
+   "varsayilan": 20.0,
+   "en_az": 0,
+   "en_cok": 20
+  },
+  "decoration:blur:glass:size": {
+   "tur": "float",
+   "varsayilan": 40.0,
+   "en_az": 4,
+   "en_cok": 512
+  },
+  "decoration:blur:glass:roughness": {
+   "tur": "float",
+   "varsayilan": 1.0,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:blur:acrylic:refraction": {
+   "tur": "float",
+   "varsayilan": 24.0,
+   "en_az": 0,
+   "en_cok": 48
+  },
+  "decoration:blur:acrylic:bulb": {
+   "tur": "float",
+   "varsayilan": 48.0,
+   "en_az": 4,
+   "en_cok": 256
+  },
+  "decoration:blur:acrylic:clarity": {
+   "tur": "float",
+   "varsayilan": 0.82,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:blur:acrylic:aberration": {
+   "tur": "float",
+   "varsayilan": 0.025,
+   "en_az": 0,
+   "en_cok": 0.25
+  },
+  "decoration:blur:acrylic:tint": {
+   "tur": "color",
+   "varsayilan": "0x14eef5ff"
+  },
+  "decoration:blur:drops:speed": {
+   "tur": "float",
+   "varsayilan": 3.0,
+   "en_az": 0,
+   "en_cok": 10
+  },
+  "decoration:blur:heat_shimmer:speed": {
+   "tur": "float",
+   "varsayilan": 1.0,
+   "en_az": 0,
+   "en_cok": 10
+  },
+  "decoration:blur:aurora:speed": {
+   "tur": "float",
+   "varsayilan": 1.0,
+   "en_az": 0,
+   "en_cok": 10
+  },
+  "decoration:blur:aurora:intensity": {
+   "tur": "float",
+   "varsayilan": 0.35,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:blur:aurora:color1": {
+   "tur": "color",
+   "varsayilan": "0x29f0a0ff"
+  },
+  "decoration:blur:aurora:color2": {
+   "tur": "color",
+   "varsayilan": "0x7a4dffff"
+  },
+  "decoration:blur:haze:intensity": {
+   "tur": "float",
+   "varsayilan": 0.35,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:blur:haze:iridescence": {
+   "tur": "float",
+   "varsayilan": 0.7,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:blur:ripple:strength": {
+   "tur": "float",
+   "varsayilan": 30.0,
+   "en_az": 0,
+   "en_cok": 32
+  },
+  "decoration:blur:ripple:radius": {
+   "tur": "float",
+   "varsayilan": 400.0,
+   "en_az": 1,
+   "en_cok": 1000
+  },
+  "decoration:blur:ripple:width": {
+   "tur": "float",
+   "varsayilan": 32.0,
+   "en_az": 1,
+   "en_cok": 200
+  },
+  "decoration:blur:ripple:duration": {
+   "tur": "float",
+   "varsayilan": 0.45,
+   "en_az": 0.05,
+   "en_cok": 5
+  },
+  "decoration:blur:water:strength": {
+   "tur": "float",
+   "varsayilan": 32.0,
+   "en_az": 0,
+   "en_cok": 32
+  },
+  "decoration:blur:water:radius": {
+   "tur": "float",
+   "varsayilan": 20.0,
+   "en_az": 1,
+   "en_cok": 1000
+  },
+  "decoration:blur:water:speed": {
+   "tur": "float",
+   "varsayilan": 0.76,
+   "en_az": 0,
+   "en_cok": 10
+  },
+  "decoration:blur:water:damping": {
+   "tur": "float",
+   "varsayilan": 0.95,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:blur:water:duration": {
+   "tur": "float",
+   "varsayilan": 12.0,
+   "en_az": 0.5,
+   "en_cok": 60
+  },
+  "decoration:blur:fluid_jar:color": {
+   "tur": "color",
+   "varsayilan": "0xcc3399ff"
+  },
+  "decoration:blur:fluid_jar:speed": {
+   "tur": "float",
+   "varsayilan": 3.7,
+   "en_az": 0,
+   "en_cok": 10
+  },
+  "decoration:blur:fluid_jar:fill_amount": {
+   "tur": "float",
+   "varsayilan": 0.5,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "decoration:blur:fluid_jar:mass": {
+   "tur": "float",
+   "varsayilan": 1.4,
+   "en_az": 0.1,
+   "en_cok": 10
+  },
+  "decoration:blur:fluid_jar:precision": {
+   "tur": "float",
+   "varsayilan": 2.0,
+   "en_az": 0.5,
+   "en_cok": 8
+  },
+  "decoration:blur:fluid_jar:turbulence": {
+   "tur": "float",
+   "varsayilan": 1.2,
+   "en_az": 0,
+   "en_cok": 5
+  },
+  "decoration:blur:fluid_jar:distortion": {
+   "tur": "float",
+   "varsayilan": 8.0,
+   "en_az": 0,
+   "en_cok": 10
+  },
+  "decoration:motion_blur:enabled": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "decoration:motion_blur:samples": {
+   "tur": "int",
+   "varsayilan": 7,
+   "en_az": 1,
+   "en_cok": 64
+  },
+  "decoration:wobble:enabled": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "decoration:wobble:mesh": {
+   "tur": "int",
+   "varsayilan": 12,
+   "en_az": 2,
+   "en_cok": 32
+  },
+  "decoration:wobble:stiffness": {
+   "tur": "float",
+   "varsayilan": 200.0,
+   "en_az": 0.0001,
+   "en_cok": 1000
+  },
+  "decoration:wobble:damping": {
+   "tur": "float",
+   "varsayilan": 12.0,
+   "en_az": 0,
+   "en_cok": 1000
+  },
+  "decoration:wobble:mass": {
+   "tur": "float",
+   "varsayilan": 1.0,
+   "en_az": 0.0001,
+   "en_cok": 1000
+  },
+  "decoration:wobble:intensity": {
+   "tur": "float",
+   "varsayilan": 0.2,
+   "en_az": 0,
+   "en_cok": 2
+  },
+  "decoration:wobble:value_epsilon": {
+   "tur": "float",
+   "varsayilan": 0.25,
+   "en_az": 0,
+   "en_cok": 100
+  },
+  "decoration:wobble:velocity_epsilon": {
+   "tur": "float",
+   "varsayilan": 2.0,
+   "en_az": 0,
+   "en_cok": 1000
+  },
+  "animations:enabled": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "animations:workspace_wraparound": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:kb_model": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "input:kb_layout": {
+   "tur": "string",
+   "varsayilan": "us"
+  },
+  "input:kb_variant": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "input:kb_options": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "input:kb_rules": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "input:kb_file": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "input:numlock_by_default": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:resolve_binds_by_sym": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:repeat_rate": {
+   "tur": "int",
+   "varsayilan": 25,
+   "en_az": 0,
+   "en_cok": 200
+  },
+  "input:repeat_delay": {
+   "tur": "int",
+   "varsayilan": 600,
+   "en_az": 0,
+   "en_cok": 2000
+  },
+  "input:sensitivity": {
+   "tur": "float",
+   "varsayilan": 0.0,
+   "en_az": -1,
+   "en_cok": 1
+  },
+  "input:accel_profile": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "input:force_no_accel": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:rotation": {
+   "tur": "int",
+   "varsayilan": 0,
+   "en_az": 0,
+   "en_cok": 359
+  },
+  "input:left_handed": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:scroll_points": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "input:scroll_method": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "input:scroll_button": {
+   "tur": "int",
+   "varsayilan": 0,
+   "en_az": 0,
+   "en_cok": 300
+  },
+  "input:scroll_button_lock": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:scroll_factor": {
+   "tur": "float",
+   "varsayilan": 1.0,
+   "en_az": 0,
+   "en_cok": 100
+  },
+  "input:natural_scroll": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:follow_mouse": {
+   "tur": "choice",
+   "varsayilan": 1,
+   "secenekler": [
+    "disabled",
+    "follow",
+    "detached",
+    "separate"
+   ]
+  },
+  "input:follow_mouse_threshold": {
+   "tur": "float",
+   "varsayilan": 0.0
+  },
+  "input:swallow_focus_click": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:focus_on_close": {
+   "tur": "choice",
+   "varsayilan": 0,
+   "secenekler": [
+    "next",
+    "cursor",
+    "mru"
+   ]
+  },
+  "input:mouse_refocus": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "input:float_switch_override_focus": {
+   "tur": "int",
+   "varsayilan": 1,
+   "en_az": 0,
+   "en_cok": 2
+  },
+  "input:special_fallthrough": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:off_window_axis_events": {
+   "tur": "choice",
+   "varsayilan": 1,
+   "secenekler": [
+    "ignore",
+    "send",
+    "clamp",
+    "warp"
+   ]
+  },
+  "input:emulate_discrete_scroll": {
+   "tur": "choice",
+   "varsayilan": 1,
+   "secenekler": [
+    "disable",
+    "non_standard",
+    "force_all"
+   ]
+  },
+  "input:follow_mouse_shrink": {
+   "tur": "int",
+   "varsayilan": 0,
+   "en_az": 0,
+   "en_cok": 300
+  },
+  "input:touchpad:disable_while_typing": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "input:touchpad:natural_scroll": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:touchpad:scroll_factor": {
+   "tur": "float",
+   "varsayilan": 1.0,
+   "en_az": 0,
+   "en_cok": 100
+  },
+  "input:touchpad:middle_button_emulation": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:touchpad:tap_button_map": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "input:touchpad:clickfinger_behavior": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:touchpad:tap-to-click": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "input:touchpad:drag_lock": {
+   "tur": "int",
+   "varsayilan": 0,
+   "en_az": 0,
+   "en_cok": 2
+  },
+  "input:touchpad:tap-and-drag": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "input:touchpad:flip_x": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:touchpad:flip_y": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:touchpad:drag_3fg": {
+   "tur": "choice",
+   "varsayilan": 0,
+   "secenekler": [
+    "disable",
+    "3_finger",
+    "4_finger"
+   ]
+  },
+  "input:touchdevice:transform": {
+   "tur": "int",
+   "varsayilan": 0,
+   "en_az": 0,
+   "en_cok": 6
+  },
+  "input:touchdevice:output": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "input:touchdevice:enabled": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "input:virtualkeyboard:share_states": {
+   "tur": "choice",
+   "varsayilan": 2,
+   "secenekler": [
+    "disable",
+    "enable",
+    "only_non_ime"
+   ]
+  },
+  "input:virtualkeyboard:release_pressed_on_close": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:tablet:enabled": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "input:tablet:transform": {
+   "tur": "int",
+   "varsayilan": 0,
+   "en_az": 0,
+   "en_cok": 6
+  },
+  "input:tablet:output": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "input:tablet:region_position": {
+   "tur": "vec2",
+   "varsayilan": [
+    0.0,
+    0.0
+   ]
+  },
+  "input:tablet:absolute_region_position": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:tablet:region_size": {
+   "tur": "vec2",
+   "varsayilan": [
+    0.0,
+    0.0
+   ]
+  },
+  "input:tablet:relative_input": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:tablet:left_handed": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input:tablet:active_area_size": {
+   "tur": "vec2",
+   "varsayilan": [
+    0.0,
+    0.0
+   ]
+  },
+  "input:tablet:active_area_position": {
+   "tur": "vec2",
+   "varsayilan": [
+    0.0,
+    0.0
+   ]
+  },
+  "input:tablettool:eraser_button_mode": {
+   "tur": "int",
+   "varsayilan": 0,
+   "en_az": 0,
+   "en_cok": 6
+  },
+  "input:tablettool:eraser_button_override": {
+   "tur": "int",
+   "varsayilan": 0,
+   "en_az": 0
+  },
+  "input:tablettool:pressure_range_min": {
+   "tur": "float",
+   "varsayilan": -1.0,
+   "en_az": -1.0,
+   "en_cok": 1.0
+  },
+  "input:tablettool:pressure_range_max": {
+   "tur": "float",
+   "varsayilan": -1.0,
+   "en_az": -1.0,
+   "en_cok": 1.0
+  },
+  "gestures:workspace_swipe_distance": {
+   "tur": "int",
+   "varsayilan": 300,
+   "en_az": 0,
+   "en_cok": 2000
+  },
+  "gestures:workspace_swipe_touch": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "gestures:workspace_swipe_invert": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "gestures:workspace_swipe_touch_invert": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "gestures:workspace_swipe_min_speed_to_force": {
+   "tur": "int",
+   "varsayilan": 30,
+   "en_az": 0,
+   "en_cok": 200
+  },
+  "gestures:workspace_swipe_cancel_ratio": {
+   "tur": "float",
+   "varsayilan": 0.5,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "gestures:workspace_swipe_create_new": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "gestures:workspace_swipe_direction_lock": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "gestures:workspace_swipe_direction_lock_threshold": {
+   "tur": "int",
+   "varsayilan": 10,
+   "en_az": 0,
+   "en_cok": 200
+  },
+  "gestures:workspace_swipe_forever": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "gestures:workspace_swipe_use_r": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "gestures:close_max_timeout": {
+   "tur": "int",
+   "varsayilan": 1000,
+   "en_az": 10,
+   "en_cok": 2000
+  },
+  "gestures:scrolling:move_snap_to_grid": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "gestures:scrolling:move_snap_cursor": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "group:insert_after_current": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "group:focus_removed_window": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "group:merge_groups_on_drag": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "group:merge_groups_on_groupbar": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "group:col.border_active": {
+   "tur": "gradient",
+   "varsayilan": "0x66ffff00"
+  },
+  "group:col.border_inactive": {
+   "tur": "gradient",
+   "varsayilan": "0x66777700"
+  },
+  "group:col.border_locked_inactive": {
+   "tur": "gradient",
+   "varsayilan": "0x66ff5500"
+  },
+  "group:col.border_locked_active": {
+   "tur": "gradient",
+   "varsayilan": "0x66775500"
+  },
+  "group:auto_group": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "group:drag_into_group": {
+   "tur": "choice",
+   "varsayilan": 1,
+   "secenekler": [
+    "disabled",
+    "enabled",
+    "only_into_groupbar"
+   ]
+  },
+  "group:merge_floated_into_tiled_on_groupbar": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "group:group_on_movetoworkspace": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "group:groupbar:enabled": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "group:groupbar:disable_when_only": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "group:groupbar:font_family": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "group:groupbar:font_weight_active": {
+   "tur": "font_weight"
+  },
+  "group:groupbar:font_weight_inactive": {
+   "tur": "font_weight"
+  },
+  "group:groupbar:font_size": {
+   "tur": "int",
+   "varsayilan": 8,
+   "en_az": 2,
+   "en_cok": 64
+  },
+  "group:groupbar:gradients": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "group:groupbar:height": {
+   "tur": "int",
+   "varsayilan": 14,
+   "en_az": 1,
+   "en_cok": 64
+  },
+  "group:groupbar:indicator_gap": {
+   "tur": "int",
+   "varsayilan": 0,
+   "en_az": 0,
+   "en_cok": 64
+  },
+  "group:groupbar:indicator_height": {
+   "tur": "int",
+   "varsayilan": 3,
+   "en_az": 0,
+   "en_cok": 64
+  },
+  "group:groupbar:stacked": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "group:groupbar:priority": {
+   "tur": "int",
+   "varsayilan": 3,
+   "en_az": 0,
+   "en_cok": 6
+  },
+  "group:groupbar:render_titles": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "group:groupbar:scrolling": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "group:groupbar:middle_click_close": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "group:groupbar:rounding": {
+   "tur": "int",
+   "varsayilan": 1,
+   "en_az": 0,
+   "en_cok": 40
+  },
+  "group:groupbar:rounding_power": {
+   "tur": "float",
+   "varsayilan": 2.0,
+   "en_az": 1,
+   "en_cok": 10
+  },
+  "group:groupbar:gradient_rounding": {
+   "tur": "int",
+   "varsayilan": 2,
+   "en_az": 0,
+   "en_cok": 40
+  },
+  "group:groupbar:gradient_rounding_power": {
+   "tur": "float",
+   "varsayilan": 2.0,
+   "en_az": 1,
+   "en_cok": 10
+  },
+  "group:groupbar:round_only_edges": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "group:groupbar:gradient_round_only_edges": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "group:groupbar:text_color": {
+   "tur": "color",
+   "varsayilan": "0xffffffff"
+  },
+  "group:groupbar:text_color_inactive": {
+   "tur": "color",
+   "varsayilan": -1
+  },
+  "group:groupbar:text_color_locked_active": {
+   "tur": "color",
+   "varsayilan": -1
+  },
+  "group:groupbar:text_color_locked_inactive": {
+   "tur": "color",
+   "varsayilan": -1
+  },
+  "group:groupbar:col.active": {
+   "tur": "gradient",
+   "varsayilan": "0x66ffff00"
+  },
+  "group:groupbar:col.inactive": {
+   "tur": "gradient",
+   "varsayilan": "0x66777700"
+  },
+  "group:groupbar:col.locked_active": {
+   "tur": "gradient",
+   "varsayilan": "0x66ff5500"
+  },
+  "group:groupbar:col.locked_inactive": {
+   "tur": "gradient",
+   "varsayilan": "0x66775500"
+  },
+  "group:groupbar:gaps_out": {
+   "tur": "int",
+   "varsayilan": 2,
+   "en_az": 0,
+   "en_cok": 20
+  },
+  "group:groupbar:gaps_in": {
+   "tur": "int",
+   "varsayilan": 2,
+   "en_az": 0,
+   "en_cok": 20
+  },
+  "group:groupbar:keep_upper_gap": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "group:groupbar:text_offset": {
+   "tur": "int",
+   "varsayilan": 0,
+   "en_az": -20,
+   "en_cok": 20
+  },
+  "group:groupbar:text_padding": {
+   "tur": "int",
+   "varsayilan": 0,
+   "en_az": 0,
+   "en_cok": 22
+  },
+  "group:groupbar:blur": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:disable_hyprland_logo": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:disable_splash_rendering": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:col.splash": {
+   "tur": "color",
+   "varsayilan": "0x55ffffff"
+  },
+  "misc:font_family": {
+   "tur": "string",
+   "varsayilan": "Sans"
+  },
+  "misc:splash_font_family": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "misc:force_default_wallpaper": {
+   "tur": "int",
+   "varsayilan": -1,
+   "en_az": -1,
+   "en_cok": 2
+  },
+  "misc:vrr": {
+   "tur": "choice",
+   "varsayilan": 0,
+   "secenekler": [
+    "off",
+    "on",
+    "fullscreen",
+    "fullscreen_game"
+   ]
+  },
+  "misc:mouse_move_enables_dpms": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:key_press_enables_dpms": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:name_vk_after_proc": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "misc:always_follow_on_dnd": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "misc:layers_hog_keyboard_focus": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "misc:animate_manual_resizes": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:animate_mouse_windowdragging": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:disable_autoreload": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:enable_swallow": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:swallow_regex": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "misc:swallow_exception_regex": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "misc:focus_on_activate": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:mouse_move_focuses_monitor": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "misc:allow_session_lock_restore": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:session_lock_xray": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:session_lock_blur": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:background_color": {
+   "tur": "color",
+   "varsayilan": "0xff111111"
+  },
+  "misc:close_special_on_empty": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "misc:on_focus_under_fullscreen": {
+   "tur": "choice",
+   "varsayilan": 2,
+   "secenekler": [
+    "ignore",
+    "take_over",
+    "exit_fullscreen"
+   ]
+  },
+  "misc:exit_window_retains_fullscreen": {
+   "tur": "choice",
+   "varsayilan": 0,
+   "secenekler": [
+    "disable",
+    "enable",
+    "only_when_grouped",
+    "only_when_nongrouped"
+   ]
+  },
+  "misc:initial_workspace_tracking": {
+   "tur": "int",
+   "varsayilan": 1,
+   "en_az": 0,
+   "en_cok": 2
+  },
+  "misc:initial_workspace_token_timeout": {
+   "tur": "int",
+   "varsayilan": 10,
+   "en_az": 1,
+   "en_cok": 3600
+  },
+  "misc:middle_click_paste": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "misc:render_unfocused_fps": {
+   "tur": "int",
+   "varsayilan": 15,
+   "en_az": 1,
+   "en_cok": 120
+  },
+  "misc:disable_xdg_env_checks": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:disable_hyprland_guiutils_check": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:disable_watchdog_warning": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:lockdead_screen_delay": {
+   "tur": "int",
+   "varsayilan": 1000,
+   "en_az": 0,
+   "en_cok": 5000
+  },
+  "misc:enable_anr_dialog": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "misc:anr_missed_pings": {
+   "tur": "int",
+   "varsayilan": 5,
+   "en_az": 1,
+   "en_cok": 20
+  },
+  "misc:screencopy_force_8b": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "misc:disable_scale_notification": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:size_limits_tiled": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "misc:bell_sound": {
+   "tur": "string",
+   "varsayilan": "default"
+  },
+  "misc:new_float_force_onscreen": {
+   "tur": "int",
+   "varsayilan": 2
+  },
+  "misc:float_force_onscreen": {
+   "tur": "int",
+   "varsayilan": 0
+  },
+  "layers:allow_new_top_layers_over_existing_fullscreen": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "layers:layers_hog_keyboard_focus": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "binds:pass_mouse_when_bound": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "binds:scroll_event_delay": {
+   "tur": "int",
+   "varsayilan": 300,
+   "en_az": 0,
+   "en_cok": 2000
+  },
+  "binds:workspace_back_and_forth": {
+   "tur": "choice",
+   "varsayilan": 0,
+   "secenekler": [
+    "disabled",
+    "all_monitors",
+    "per_monitor"
+   ]
+  },
+  "binds:hide_special_on_workspace_change": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "binds:allow_workspace_cycles": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "binds:workspace_center_on": {
+   "tur": "int",
+   "varsayilan": 1,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "binds:focus_preferred_method": {
+   "tur": "int",
+   "varsayilan": 0,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "binds:ignore_group_lock": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "binds:movefocus_cycles_fullscreen": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "binds:movefocus_cycles_groupfirst": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "binds:disable_keybind_grabbing": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "binds:window_direction_monitor_fallback": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "binds:allow_pin_fullscreen": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "binds:client_requested_fs_uses_layout_handler": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "binds:drag_threshold": {
+   "tur": "int",
+   "varsayilan": 0,
+   "en_az": 0,
+   "en_cok": 2147483647
+  },
+  "binds:drag_center_window": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "xwayland:enabled": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "xwayland:use_nearest_neighbor": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "xwayland:force_zero_scaling": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "xwayland:create_abstract_socket": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "opengl:nvidia_anti_flicker": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "render:direct_scanout": {
+   "tur": "choice",
+   "varsayilan": 0,
+   "secenekler": [
+    "disable",
+    "enable",
+    "auto"
+   ]
+  },
+  "render:expand_undersized_textures": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "render:xp_mode": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "render:ctm_animation": {
+   "tur": "choice",
+   "varsayilan": 2,
+   "secenekler": [
+    "disable",
+    "enable",
+    "auto"
+   ]
+  },
+  "render:cm_enabled": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "render:send_content_type": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "render:cm_auto_hdr": {
+   "tur": "choice",
+   "varsayilan": 1,
+   "secenekler": [
+    "disable",
+    "hdr",
+    "hdredid"
+   ]
+  },
+  "render:new_render_scheduling": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "render:async_commit": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "render:non_shader_cm": {
+   "tur": "choice",
+   "varsayilan": 3,
+   "secenekler": [
+    "disable",
+    "always",
+    "ondemand",
+    "ignore"
+   ]
+  },
+  "render:cm_sdr_eotf": {
+   "tur": "string",
+   "varsayilan": "default"
+  },
+  "render:commit_timing_enabled": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "render:icc_vcgt_enabled": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "render:use_shader_blur_blend": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "render:use_fp16": {
+   "tur": "choice",
+   "varsayilan": 2,
+   "secenekler": [
+    "disable",
+    "enable",
+    "auto"
+   ]
+  },
+  "render:keep_unmodified_copy": {
+   "tur": "choice",
+   "varsayilan": 2,
+   "secenekler": [
+    "disable",
+    "enable",
+    "auto"
+   ]
+  },
+  "render:non_shader_cm_interop": {
+   "tur": "choice",
+   "varsayilan": 2,
+   "secenekler": [
+    "disable",
+    "enable",
+    "auto"
+   ]
+  },
+  "render:fp16_sdr_tf": {
+   "tur": "choice",
+   "varsayilan": 0,
+   "secenekler": [
+    "monitor",
+    "linear"
+   ]
+  },
+  "render:not_shown_fifo_lock": {
+   "tur": "choice",
+   "varsayilan": 0,
+   "secenekler": [
+    "always",
+    "ignore_unfocused",
+    "never"
+   ]
+  },
+  "cursor:invisible": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "cursor:no_hardware_cursors": {
+   "tur": "choice",
+   "varsayilan": 2,
+   "secenekler": [
+    "Disabled",
+    "Enabled",
+    "Auto"
+   ]
+  },
+  "cursor:no_break_fs_vrr": {
+   "tur": "choice",
+   "varsayilan": 2,
+   "secenekler": [
+    "disable",
+    "enable",
+    "auto"
+   ]
+  },
+  "cursor:min_refresh_rate": {
+   "tur": "int",
+   "varsayilan": 24,
+   "en_az": 10,
+   "en_cok": 500
+  },
+  "cursor:hotspot_padding": {
+   "tur": "int",
+   "varsayilan": 0,
+   "en_az": 0,
+   "en_cok": 20
+  },
+  "cursor:inactive_timeout": {
+   "tur": "float",
+   "varsayilan": 0.0,
+   "en_az": 0,
+   "en_cok": 1000
+  },
+  "cursor:no_warps": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "cursor:persistent_warps": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "cursor:warp_on_change_workspace": {
+   "tur": "choice",
+   "varsayilan": 0,
+   "secenekler": [
+    "disable",
+    "enable",
+    "force"
+   ]
+  },
+  "cursor:warp_on_monitor_change": {
+   "tur": "choice",
+   "varsayilan": -1,
+   "secenekler": [
+    "same_as_warp_on_change_workspace",
+    "disable",
+    "enable",
+    "force"
+   ]
+  },
+  "cursor:warp_on_toggle_special": {
+   "tur": "choice",
+   "varsayilan": 0,
+   "secenekler": [
+    "disable",
+    "enable",
+    "force"
+   ]
+  },
+  "cursor:default_monitor": {
+   "tur": "string",
+   "varsayilan": ""
+  },
+  "cursor:zoom_factor": {
+   "tur": "float",
+   "varsayilan": 1.0,
+   "en_az": 1,
+   "en_cok": 10
+  },
+  "cursor:zoom_rigid": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "cursor:zoom_disable_aa": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "cursor:zoom_detached_camera": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "cursor:enable_hyprcursor": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "cursor:hide_on_key_press": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "cursor:hide_on_touch": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "cursor:hide_on_tablet": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "cursor:use_cpu_buffer": {
+   "tur": "choice",
+   "varsayilan": 2,
+   "secenekler": [
+    "disable",
+    "enable",
+    "auto"
+   ]
+  },
+  "cursor:sync_gsettings_theme": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "cursor:warp_back_after_non_mouse_input": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "ecosystem:no_update_news": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "ecosystem:no_donation_nag": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "ecosystem:enforce_permissions": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "debug:overlay": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "debug:damage_blink": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "debug:gl_debugging": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "debug:disable_logs": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "debug:disable_time": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "debug:damage_tracking": {
+   "tur": "choice",
+   "varsayilan": 2,
+   "secenekler": [
+    "disable",
+    "monitor",
+    "full"
+   ]
+  },
+  "debug:enable_stdout_logs": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "debug:manual_crash": {
+   "tur": "int",
+   "varsayilan": 0,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "debug:suppress_errors": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "debug:disable_scale_checks": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "debug:error_limit": {
+   "tur": "int",
+   "varsayilan": 5,
+   "en_az": 0,
+   "en_cok": 20
+  },
+  "debug:error_position": {
+   "tur": "choice",
+   "varsayilan": 0,
+   "secenekler": [
+    "top",
+    "bottom"
+   ]
+  },
+  "debug:colored_stdout_logs": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "debug:log_damage": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "debug:pass": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "debug:full_cm_proto": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "debug:ds_handle_same_buffer": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "debug:ds_handle_same_buffer_fifo": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "debug:render_solitary_wo_damage": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "debug:vfr": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "debug:invalidate_buffers": {
+   "tur": "choice",
+   "varsayilan": 1,
+   "secenekler": [
+    "disable",
+    "enable"
+   ]
+  },
+  "debug:invalidate_fp16": {
+   "tur": "choice",
+   "varsayilan": 1,
+   "secenekler": [
+    "disable",
+    "enable",
+    "auto"
+   ]
+  },
+  "layout:single_window_aspect_ratio": {
+   "tur": "vec2",
+   "varsayilan": [
+    0.0,
+    0.0
+   ]
+  },
+  "layout:single_window_aspect_ratio_tolerance": {
+   "tur": "float",
+   "varsayilan": 0.1,
+   "en_az": 0.0,
+   "en_cok": 1.0
+  },
+  "dwindle:force_split": {
+   "tur": "choice",
+   "varsayilan": 0,
+   "secenekler": [
+    "follow_mouse",
+    "left",
+    "right"
+   ]
+  },
+  "dwindle:preserve_split": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "dwindle:smart_split": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "dwindle:smart_resizing": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "dwindle:permanent_direction_override": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "dwindle:special_scale_factor": {
+   "tur": "float",
+   "varsayilan": 1.0,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "dwindle:split_width_multiplier": {
+   "tur": "float",
+   "varsayilan": 1.0,
+   "en_az": 0.1,
+   "en_cok": 3
+  },
+  "dwindle:use_active_for_splits": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "dwindle:default_split_ratio": {
+   "tur": "float",
+   "varsayilan": 1.0,
+   "en_az": 0.1,
+   "en_cok": 1.9
+  },
+  "dwindle:split_bias": {
+   "tur": "choice",
+   "varsayilan": 0,
+   "secenekler": [
+    "directional",
+    "current"
+   ]
+  },
+  "dwindle:precise_mouse_move": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "master:allow_small_split": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "master:special_scale_factor": {
+   "tur": "float",
+   "varsayilan": 1.0,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "master:mfact": {
+   "tur": "float",
+   "varsayilan": 0.55,
+   "en_az": 0,
+   "en_cok": 1
+  },
+  "master:new_status": {
+   "tur": "string",
+   "varsayilan": "slave"
+  },
+  "master:new_on_top": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "master:new_on_active": {
+   "tur": "string",
+   "varsayilan": "none"
+  },
+  "master:orientation": {
+   "tur": "string",
+   "varsayilan": "left"
+  },
+  "master:slave_count_for_center_master": {
+   "tur": "int",
+   "varsayilan": 2,
+   "en_az": 0,
+   "en_cok": 10
+  },
+  "master:center_master_fallback": {
+   "tur": "string",
+   "varsayilan": "left"
+  },
+  "master:center_ignores_reserved": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "master:smart_resizing": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "master:drop_at_cursor": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "master:always_keep_position": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "master:focus_master_on_close": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "scrolling:fullscreen_on_one_column": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "scrolling:column_width": {
+   "tur": "float",
+   "varsayilan": 0.5,
+   "en_az": 0.1,
+   "en_cok": 1.0
+  },
+  "scrolling:focus_fit_method": {
+   "tur": "choice",
+   "varsayilan": 1,
+   "secenekler": [
+    "center",
+    "fit"
+   ]
+  },
+  "scrolling:follow_focus": {
+   "tur": "int",
+   "varsayilan": 1
+  },
+  "scrolling:follow_min_visible": {
+   "tur": "float",
+   "varsayilan": 0.4,
+   "en_az": 0.0,
+   "en_cok": 1.0
+  },
+  "scrolling:explicit_column_widths": {
+   "tur": "string",
+   "varsayilan": "0.333, 0.5, 0.667, 1.0"
+  },
+  "scrolling:direction": {
+   "tur": "string",
+   "varsayilan": "right"
+  },
+  "scrolling:wrap_focus": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "scrolling:wrap_swapcol": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "experimental:wp_cm_1_2": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "input-capture:capture_modifiers": {
+   "tur": "bool",
+   "varsayilan": false
+  },
+  "input-capture:enforce_barriers": {
+   "tur": "bool",
+   "varsayilan": true
+  },
+  "quirks:prefer_hdr": {
+   "tur": "choice",
+   "varsayilan": 0,
+   "secenekler": [
+    "disable",
+    "enable",
+    "gamescope_only"
+   ]
+  },
+  "quirks:skip_non_kms_dmabuf_formats": {
+   "tur": "bool",
+   "varsayilan": false
+  }
+ }
+}

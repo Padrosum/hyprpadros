@@ -1,0 +1,62 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+require_relative "../lib/hyprpadros/sayfalar"
+require_relative "../lib/hyprpadros/dosya"
+
+YARDIM = <<~METIN
+  HyprPadros #{HyprPadros::SURUM}: Hyprland ve Caelestia ayarları
+
+    hyprpadros                    pencereyi açar
+    hyprpadros --sayfa AD         doğrudan bir sayfayı açar
+    hyprpadros --denetle          kurulumu uçbirimde denetler
+    hyprpadros --yedekle          ayar dosyalarını yedekler
+    hyprpadros --surum
+
+  Sayfalar: #{HyprPadros::Sayfalar::LISTE.map(&:kimlik).join(", ")}
+METIN
+
+ilk = nil
+case ARGV[0]
+when nil then nil
+when "--sayfa"
+  ilk = ARGV[1]&.to_sym
+  abort YARDIM unless HyprPadros::Sayfalar::LISTE.any? { |s| s.kimlik == ilk }
+when "--denetle"
+  %w[kabuk degiskenler denetim].each { |d| require_relative "../lib/hyprpadros/#{d}" }
+  l = HyprPadros::Denetim.hepsi(HyprPadros::Hypr.new, HyprPadros::Kabuk.new, HyprPadros::Degiskenler.new)
+  l.each { |d, b, a| puts "#{{ iyi: "✓", uyari: "!", kotu: "✗" }[d]} #{b}#{"\n    #{a.gsub("\n", "\n    ")}" if a}" }
+  exit(l.none? { |d,| d == :kotu })
+when "--yedekle"
+  require_relative "../lib/hyprpadros/yedek"
+  puts File.join(HyprPadros::Yedek.klasor, HyprPadros::Yedek.al)
+  exit
+when "--surum" then puts HyprPadros::SURUM; exit
+when "--yardim", "-h", "--help" then puts YARDIM; exit
+else abort YARDIM
+end
+
+begin
+  require "adwaita"
+rescue LoadError
+  abort "adwaita gem'i gerekiyor: gem install --user-install adwaita (GTK 4 ve libadwaita kurulu olmalı)"
+end
+require_relative "../lib/hyprpadros/pencere"
+
+uygulama = Adwaita::Application.new("uk.padrosum.HyprPadros", :default_flags)
+hakkinda = Gio::SimpleAction.new("hakkinda")
+uygulama.add_action(hakkinda)
+hakkinda.signal_connect("activate") do
+  d = Adwaita::AboutDialog.new
+  d.application_name = "HyprPadros"
+  d.application_icon = "uk.padrosum.HyprPadros"
+  d.version = HyprPadros::SURUM
+  d.developer_name = "Padros"
+  d.comments = "Hyprland ve Caelestia için ayarlar"
+  d.present(uygulama.active_window)
+end
+acik = nil
+uygulama.signal_connect("activate") do |u|
+  acik ||= HyprPadros::Pencere.new(u, ilk)
+  acik.goster
+end
+exit uygulama.run([])

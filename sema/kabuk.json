@@ -1,0 +1,1065 @@
+{
+  "surum": "2.6.0",
+  "ayarlar": {
+    "enabled": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "appearance.deformScale": {
+      "tur": "qreal",
+      "varsayilan": 1.0
+    },
+    "appearance.rounding.scale": {
+      "tur": "qreal",
+      "varsayilan": 1.0
+    },
+    "appearance.spacing.scale": {
+      "tur": "qreal",
+      "varsayilan": 1.0
+    },
+    "appearance.padding.scale": {
+      "tur": "qreal",
+      "varsayilan": 1.0
+    },
+    "appearance.font.scale": {
+      "tur": "qreal",
+      "varsayilan": 1.0
+    },
+    "appearance.font.icon.family": {
+      "tur": "QString",
+      "varsayilan": "Material Symbols Rounded"
+    },
+    "appearance.font.clock": {
+      "tur": "QString",
+      "varsayilan": "Rubik"
+    },
+    "appearance.font.workspaces": {
+      "tur": "QString",
+      "varsayilan": "Rubik"
+    },
+    "appearance.anim.durations.scale": {
+      "tur": "qreal",
+      "varsayilan": 1.0
+    },
+    "appearance.transparency.enabled": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "appearance.transparency.base": {
+      "tur": "qreal",
+      "varsayilan": 0.85
+    },
+    "appearance.transparency.layers": {
+      "tur": "qreal",
+      "varsayilan": 0.4
+    },
+    "general.logo": {
+      "tur": "QString",
+      "varsayilan": ""
+    },
+    "general.language": {
+      "tur": "QString",
+      "varsayilan": ""
+    },
+    "general.showOverFullscreen": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "general.mediaGifSpeedAdjustment": {
+      "tur": "qreal",
+      "varsayilan": 300.0
+    },
+    "general.sessionGifSpeed": {
+      "tur": "qreal",
+      "varsayilan": 0.7
+    },
+    "general.apps.terminal": {
+      "tur": "QStringList",
+      "varsayilan": [
+        "foot"
+      ]
+    },
+    "general.apps.audio": {
+      "tur": "QStringList",
+      "varsayilan": [
+        "pwvucontrol"
+      ]
+    },
+    "general.apps.playback": {
+      "tur": "QStringList",
+      "varsayilan": [
+        "mpv"
+      ]
+    },
+    "general.apps.explorer": {
+      "tur": "QStringList",
+      "varsayilan": [
+        "thunar"
+      ]
+    },
+    "general.idle.lockBeforeSleep": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "general.idle.inhibitWhenAudio": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "general.idle.inhibitWhenCharging": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "general.idle.timeouts": {
+      "tur": "GeneralIdleTimeoutList",
+      "varsayilan": []
+    },
+    "general.battery.warnLevels": {
+      "tur": "GeneralBatteryWarnList",
+      "varsayilan": []
+    },
+    "general.battery.criticalLevel": {
+      "tur": "int",
+      "varsayilan": 3
+    },
+    "background.enabled": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "background.wallpaperEnabled": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "background.wallpaperTransition": {
+      "tur": "enum",
+      "degerler": [
+        "ChromaticBloom",
+        "ColourDistance",
+        "Crossfade",
+        "Crosshatch",
+        "Crosswarp",
+        "Directional",
+        "DirectionalWipe",
+        "FadeColour",
+        "Glitch",
+        "GlitchDisplace",
+        "HeatMelt",
+        "InkSplash",
+        "InkwellDrop",
+        "Iris",
+        "Morph",
+        "ParametricGlitch",
+        "Perlin",
+        "Pixelate",
+        "PixelfadeWave",
+        "PlasmaFlow",
+        "PolkaDotsCurtain",
+        "PuzzleRight",
+        "RandomSquares",
+        "Smoke",
+        "SoftWarpFade",
+        "VoronoiShatter",
+        "ZoomBlurPull"
+      ],
+      "varsayilan": "Crossfade"
+    },
+    "background.desktopClock.enabled": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "background.desktopClock.scale": {
+      "tur": "qreal",
+      "varsayilan": 1.0
+    },
+    "background.desktopClock.position": {
+      "tur": "QString",
+      "varsayilan": "bottom-right"
+    },
+    "background.desktopClock.invertColors": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "background.desktopClock.background.enabled": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "background.desktopClock.background.opacity": {
+      "tur": "qreal",
+      "varsayilan": 0.7
+    },
+    "background.desktopClock.background.blur": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "background.desktopClock.shadow.enabled": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "background.desktopClock.shadow.opacity": {
+      "tur": "qreal",
+      "varsayilan": 0.7
+    },
+    "background.desktopClock.shadow.blur": {
+      "tur": "qreal",
+      "varsayilan": 0.4
+    },
+    "background.visualiser.enabled": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "background.visualiser.autoHide": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "background.visualiser.blur": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "background.visualiser.rounding": {
+      "tur": "qreal",
+      "varsayilan": 1.0
+    },
+    "background.visualiser.spacing": {
+      "tur": "qreal",
+      "varsayilan": 1.0
+    },
+    "background.visualiser.centerGap": {
+      "tur": "qreal",
+      "varsayilan": 0.2
+    },
+    "bar.persistent": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "bar.showOnHover": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "bar.dragThreshold": {
+      "tur": "int",
+      "varsayilan": 20
+    },
+    "bar.scrollActions.workspaces": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "bar.scrollActions.volume": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "bar.scrollActions.brightness": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "bar.popouts.activeWindow": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "bar.popouts.tray": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "bar.popouts.statusIcons": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "bar.workspaces.shown": {
+      "tur": "int",
+      "varsayilan": 5
+    },
+    "bar.workspaces.activeIndicator": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "bar.workspaces.occupiedBg": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "bar.workspaces.showUnoccupied": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "bar.workspaces.perMonitor": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "bar.workspaces.showWindows": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "bar.workspaces.showWindowsOnSpecialWorkspaces": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "bar.workspaces.maxWindowIcons": {
+      "tur": "int",
+      "varsayilan": 5
+    },
+    "bar.workspaces.activeTrail": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "bar.workspaces.displayType": {
+      "tur": "enum",
+      "degerler": [
+        "Shapes",
+        "Text",
+        "Icons"
+      ],
+      "varsayilan": "Shapes"
+    },
+    "bar.workspaces.specialDisplayType": {
+      "tur": "enum",
+      "degerler": [
+        "Shapes",
+        "Text",
+        "Icons"
+      ],
+      "varsayilan": "Icons"
+    },
+    "bar.workspaces.label": {
+      "tur": "QString",
+      "varsayilan": "  "
+    },
+    "bar.workspaces.occupiedLabel": {
+      "tur": "QString",
+      "varsayilan": "󰮯"
+    },
+    "bar.workspaces.activeLabel": {
+      "tur": "QString",
+      "varsayilan": "󰮯"
+    },
+    "bar.workspaces.capitalisation": {
+      "tur": "enum",
+      "degerler": [
+        "Preserve",
+        "Upper",
+        "Lower"
+      ],
+      "varsayilan": "Preserve"
+    },
+    "bar.workspaces.workspaceIcons": {
+      "tur": "IconRuleList",
+      "varsayilan": []
+    },
+    "bar.workspaces.specialWorkspaceIcons": {
+      "tur": "IconRuleList",
+      "varsayilan": []
+    },
+    "bar.workspaces.ignoredTags": {
+      "tur": "QStringList",
+      "varsayilan": null
+    },
+    "bar.workspaces.windowIcons": {
+      "tur": "IconRuleList",
+      "varsayilan": []
+    },
+    "bar.activeWindow.compact": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "bar.activeWindow.inverted": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "bar.activeWindow.showOnHover": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "bar.tray.background": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "bar.tray.recolour": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "bar.tray.compact": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "bar.tray.iconSubs": {
+      "tur": "BarTrayIconSubList",
+      "varsayilan": []
+    },
+    "bar.tray.hiddenIcons": {
+      "tur": "QStringList",
+      "varsayilan": []
+    },
+    "bar.clock.background": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "bar.clock.showDate": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "bar.clock.showIcon": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "bar.clock.showSeconds": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "bar.statusIcons": {
+      "tur": "EntryList",
+      "varsayilan": [
+        {
+          "id": "lockStatus",
+          "enabled": true
+        },
+        {
+          "id": "audio",
+          "enabled": false
+        },
+        {
+          "id": "microphone",
+          "enabled": false
+        },
+        {
+          "id": "kbLayout",
+          "enabled": false
+        },
+        {
+          "id": "network",
+          "enabled": true
+        },
+        {
+          "id": "bluetooth",
+          "enabled": true
+        },
+        {
+          "id": "battery",
+          "enabled": true
+        }
+      ]
+    },
+    "bar.entries": {
+      "tur": "EntryList",
+      "varsayilan": [
+        {
+          "id": "logo",
+          "enabled": true
+        },
+        {
+          "id": "workspaces",
+          "enabled": true
+        },
+        {
+          "id": "spacer",
+          "enabled": true
+        },
+        {
+          "id": "activeWindow",
+          "enabled": true
+        },
+        {
+          "id": "spacer",
+          "enabled": true
+        },
+        {
+          "id": "tray",
+          "enabled": true
+        },
+        {
+          "id": "clock",
+          "enabled": true
+        },
+        {
+          "id": "statusIcons",
+          "enabled": true
+        },
+        {
+          "id": "power",
+          "enabled": true
+        }
+      ]
+    },
+    "bar.excludedScreens": {
+      "tur": "QStringList",
+      "varsayilan": []
+    },
+    "border.thickness": {
+      "tur": "int",
+      "varsayilan": 10
+    },
+    "border.rounding": {
+      "tur": "int",
+      "varsayilan": 25
+    },
+    "border.smoothing": {
+      "tur": "int",
+      "varsayilan": 20
+    },
+    "border.screenRounding": {
+      "tur": "int",
+      "varsayilan": 0
+    },
+    "dashboard.enabled": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "dashboard.showOnHover": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "dashboard.showDashboard": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "dashboard.showMedia": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "dashboard.showPerformance": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "dashboard.showWeather": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "dashboard.showClockSeconds": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "dashboard.mediaUpdateInterval": {
+      "tur": "int",
+      "varsayilan": 500
+    },
+    "dashboard.resourceUpdateInterval": {
+      "tur": "int",
+      "varsayilan": 1000
+    },
+    "dashboard.dragThreshold": {
+      "tur": "int",
+      "varsayilan": 50
+    },
+    "dashboard.performance.showBattery": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "dashboard.performance.showGpu": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "dashboard.performance.showCpu": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "dashboard.performance.showMemory": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "dashboard.performance.showStorage": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "dashboard.performance.showNetwork": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "launcher.enabled": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "launcher.showOnHover": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "launcher.maxShown": {
+      "tur": "int",
+      "varsayilan": 7
+    },
+    "launcher.maxWallpapers": {
+      "tur": "int",
+      "varsayilan": 9
+    },
+    "launcher.specialPrefix": {
+      "tur": "QString",
+      "varsayilan": "@"
+    },
+    "launcher.actionPrefix": {
+      "tur": "QString",
+      "varsayilan": ">"
+    },
+    "launcher.enableDangerousActions": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "launcher.dragThreshold": {
+      "tur": "int",
+      "varsayilan": 50
+    },
+    "launcher.vimKeybinds": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "launcher.favouriteApps": {
+      "tur": "QStringList",
+      "varsayilan": []
+    },
+    "launcher.hiddenApps": {
+      "tur": "QStringList",
+      "varsayilan": []
+    },
+    "launcher.useFuzzy.apps": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "launcher.useFuzzy.actions": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "launcher.useFuzzy.schemes": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "launcher.useFuzzy.variants": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "launcher.useFuzzy.wallpapers": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "launcher.actions": {
+      "tur": "LauncherActionList",
+      "varsayilan": []
+    },
+    "lock.enabled": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "lock.hidden": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "lock.useWallpaper": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "lock.recolourLogo": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "lock.enableFprint": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "lock.maxFprintTries": {
+      "tur": "int",
+      "varsayilan": 3
+    },
+    "lock.enableFaceAuth": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "lock.faceAuthProvider": {
+      "tur": "enum",
+      "degerler": [
+        "Howdy",
+        "Visage"
+      ],
+      "varsayilan": "Howdy"
+    },
+    "lock.maxFaceAuthTries": {
+      "tur": "int",
+      "varsayilan": 3
+    },
+    "lock.triggerFaceAuthOnWake": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "lock.hideNotifs": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "lock.enableSessionControls": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "nexus.wallpapersPerRow": {
+      "tur": "int",
+      "varsayilan": 4
+    },
+    "nexus.maxNetworksShown": {
+      "tur": "int",
+      "varsayilan": 5
+    },
+    "nexus.networkRescanInterval": {
+      "tur": "int",
+      "varsayilan": 15000
+    },
+    "notifs.expire": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "notifs.fullscreen": {
+      "tur": "enum",
+      "degerler": [
+        "On",
+        "Off"
+      ],
+      "varsayilan": "On"
+    },
+    "notifs.defaultExpireTimeout": {
+      "tur": "int",
+      "varsayilan": 5000
+    },
+    "notifs.fullscreenExpireTimeout": {
+      "tur": "int",
+      "varsayilan": 2000
+    },
+    "notifs.clearThreshold": {
+      "tur": "qreal",
+      "varsayilan": 0.3
+    },
+    "notifs.expandThreshold": {
+      "tur": "int",
+      "varsayilan": 20
+    },
+    "notifs.actionOnClick": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "notifs.groupPreviewNum": {
+      "tur": "int",
+      "varsayilan": 3
+    },
+    "notifs.openExpanded": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "osd.enabled": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "osd.hideDelay": {
+      "tur": "int",
+      "varsayilan": 2000
+    },
+    "osd.enableBrightness": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "osd.enableMicrophone": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "osd.showOnHover": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "services.weatherLocation": {
+      "tur": "QString",
+      "varsayilan": ""
+    },
+    "services.weatherUnits": {
+      "tur": "enum",
+      "degerler": [
+        "Auto",
+        "Celsius",
+        "Fahrenheit",
+        "Kelvin"
+      ],
+      "varsayilan": "Auto"
+    },
+    "services.sensorUnits": {
+      "tur": "enum",
+      "degerler": [
+        "Auto",
+        "Celsius",
+        "Fahrenheit",
+        "Kelvin"
+      ],
+      "varsayilan": "Celsius"
+    },
+    "services.dataUnits": {
+      "tur": "enum",
+      "degerler": [
+        "Binary",
+        "Decimal"
+      ],
+      "varsayilan": "Binary"
+    },
+    "services.clockFormat": {
+      "tur": "enum",
+      "degerler": [
+        "Auto",
+        "TwelveHour",
+        "TwentyFourHour"
+      ],
+      "varsayilan": "Auto"
+    },
+    "services.gpuType": {
+      "tur": "enum",
+      "degerler": [
+        "Auto",
+        "Nvidia",
+        "Generic",
+        "None"
+      ],
+      "varsayilan": "Auto"
+    },
+    "services.visualiserBars": {
+      "tur": "int",
+      "varsayilan": 60
+    },
+    "services.audioIncrement": {
+      "tur": "qreal",
+      "varsayilan": 0.1
+    },
+    "services.brightnessIncrement": {
+      "tur": "qreal",
+      "varsayilan": 0.1
+    },
+    "services.maxVolume": {
+      "tur": "qreal",
+      "varsayilan": 1.0
+    },
+    "services.smartScheme": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "services.defaultPlayer": {
+      "tur": "QString",
+      "varsayilan": "Spotify"
+    },
+    "services.playerAliases": {
+      "tur": "PlayerAliasList",
+      "varsayilan": []
+    },
+    "services.lyricsBackend": {
+      "tur": "enum",
+      "degerler": [
+        "Auto",
+        "Local",
+        "LRCLIB",
+        "NetEase"
+      ],
+      "varsayilan": "Auto"
+    },
+    "session.enabled": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "session.dragThreshold": {
+      "tur": "int",
+      "varsayilan": 30
+    },
+    "session.vimKeybinds": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "session.icons.logout": {
+      "tur": "QString",
+      "varsayilan": "logout"
+    },
+    "session.icons.shutdown": {
+      "tur": "QString",
+      "varsayilan": "power_settings_new"
+    },
+    "session.icons.hibernate": {
+      "tur": "QString",
+      "varsayilan": "downloading"
+    },
+    "session.icons.reboot": {
+      "tur": "QString",
+      "varsayilan": "cached"
+    },
+    "session.commands.logout": {
+      "tur": "QStringList",
+      "varsayilan": [
+        "logout"
+      ]
+    },
+    "session.commands.shutdown": {
+      "tur": "QStringList",
+      "varsayilan": [
+        "poweroff"
+      ]
+    },
+    "session.commands.hibernate": {
+      "tur": "QStringList",
+      "varsayilan": [
+        "hibernate"
+      ]
+    },
+    "session.commands.reboot": {
+      "tur": "QStringList",
+      "varsayilan": [
+        "reboot"
+      ]
+    },
+    "sidebar.enabled": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "sidebar.showOnHover": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "sidebar.minHoverThreshold": {
+      "tur": "int",
+      "varsayilan": 200
+    },
+    "sidebar.dragThreshold": {
+      "tur": "int",
+      "varsayilan": 80
+    },
+    "utilities.enabled": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "utilities.maxToasts": {
+      "tur": "int",
+      "varsayilan": 4
+    },
+    "utilities.showOnHover": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "utilities.cards.keepAwake": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "utilities.cards.recorder": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "utilities.cards.quickToggles": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "utilities.toasts.fullscreen": {
+      "tur": "QString",
+      "varsayilan": "off"
+    },
+    "utilities.toasts.configLoaded": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "utilities.toasts.chargingChanged": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "utilities.toasts.gameModeChanged": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "utilities.toasts.dndChanged": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "utilities.toasts.audioOutputChanged": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "utilities.toasts.audioInputChanged": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "utilities.toasts.capsLockChanged": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "utilities.toasts.numLockChanged": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "utilities.toasts.kbLayoutChanged": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "utilities.toasts.kbLimit": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "utilities.toasts.vpnChanged": {
+      "tur": "bool",
+      "varsayilan": true
+    },
+    "utilities.toasts.nowPlaying": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "utilities.vpn.enabled": {
+      "tur": "bool",
+      "varsayilan": false
+    },
+    "utilities.vpn.provider": {
+      "tur": "UtilitiesVpnProviderList",
+      "varsayilan": []
+    },
+    "utilities.vpn.selectedProvider": {
+      "tur": "QString",
+      "varsayilan": ""
+    },
+    "utilities.gameMode.options": {
+      "tur": "QVariantMap",
+      "varsayilan": null
+    },
+    "utilities.quickToggles": {
+      "tur": "EntryList",
+      "varsayilan": [
+        {
+          "id": "wifi",
+          "enabled": true
+        },
+        {
+          "id": "bluetooth",
+          "enabled": true
+        },
+        {
+          "id": "mic",
+          "enabled": true
+        },
+        {
+          "id": "settings",
+          "enabled": true
+        },
+        {
+          "id": "gameMode",
+          "enabled": true
+        },
+        {
+          "id": "wallpaperPlaying",
+          "enabled": true
+        },
+        {
+          "id": "dnd",
+          "enabled": true
+        },
+        {
+          "id": "vpn",
+          "enabled": false
+        }
+      ]
+    },
+    "paths.wallpaperDir": {
+      "tur": "QString",
+      "varsayilan": null
+    },
+    "paths.lyricsDir": {
+      "tur": "QString",
+      "varsayilan": null
+    },
+    "paths.sessionGif": {
+      "tur": "QString",
+      "varsayilan": "root:/assets/kurukuru.gif"
+    },
+    "paths.mediaGif": {
+      "tur": "QString",
+      "varsayilan": "root:/assets/bongocat.gif"
+    },
+    "paths.noNotifsPic": {
+      "tur": "QString",
+      "varsayilan": "root:/assets/dino.png"
+    },
+    "paths.lockNoNotifsPic": {
+      "tur": "QString",
+      "varsayilan": "root:/assets/dino.png"
+    }
+  }
+}
