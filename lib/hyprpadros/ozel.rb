@@ -520,41 +520,91 @@ module HyprPadros
       [g]
     end
 
-    def imlec_temalari
-      [File.join(Dir.home, ".icons"), Yol.veri("icons"), "/usr/share/icons"].flat_map { |k| Dir[File.join(k, "*", "cursors")] }
-                                                                         .map { |y| File.basename(File.dirname(y)) }.uniq.sort - ["default"]
-    end
+    # --- Fare imleci ---
+
+    IMLEC = Sayfalar::Satir.new(depo: :imlec, yol: "tema", tur: :imlec)
 
     def ozel_imlec
-      g = grup_yap("İmleç görünümü")
-      ayar = Gio::Settings.new("org.gnome.desktop.interface")
-      im = @hypr.durum["imlec"] || { "tema" => ayar["cursor-theme"], "boyut" => ayar["cursor-size"] }
-      temalar = (imlec_temalari | [im["tema"]])
-      tema = secim_satiri("Tema", temalar, temalar.index(im["tema"]))
-      boyutlar = ([16, 20, 24, 28, 32, 40, 48, 64] | [im["boyut"].to_i]).sort
-      boyut = secim_satiri("Boyut", boyutlar.map { |b| "#{b} px" }, boyutlar.index(im["boyut"].to_i))
-      yaz = lambda do
-        guvenli do
-          t = temalar[tema.selected]
-          b = boyutlar[boyut.selected]
-          yanit = Soket.gonder("/setcursor #{t} #{b}").strip
-          raise AyarHatasi, "İmleç teması yüklenemedi: #{yanit}" unless yanit == "ok"
+      depo = @depolar[:imlec]
+      eksik = depo.eksik
+      g = grup_yap("Fare imleci", (("Caelestia'nın varsayılan imleci (#{eksik}) kurulu değil. Aşağıdan birini seçin." if eksik)))
+      kutu = Gtk::Box.new(:horizontal, 6)
+      kutu.append(dugme("web-browser-symbolic", "İnternette imleç ara") { Gtk::UriLauncher.new("https://www.gnome-look.org/browse?cat=107").launch(@pencere, nil) { nil } })
+      kutu.append(dugme("list-add-symbolic", "İndirilen paketi kur") { imlec_paketi_sec })
+      g.header_suffix = kutu
+      akis = Gtk::FlowBox.new
+      akis.selection_mode = :none
+      akis.min_children_per_line = 2
+      akis.max_children_per_line = 3
+      akis.column_spacing = akis.row_spacing = 10
+      akis.homogeneous = true
+      g.add(akis)
+      kartlar = Imlec.temalar.to_h do |t|
+        k = imlec_karti(t)
+        k.signal_connect("clicked") { degisti(IMLEC, depo.al.merge("tema" => t.ad)) }
+        akis.append(k)
+        [t.ad, k]
+      end
 
-          ayar["cursor-theme"] = t
-          ayar["cursor-size"] = b
-          @hypr.durum["imlec"] = { "tema" => t, "boyut" => b }
-          @hypr.kaydet!
-          # Caelestia açılışta imleci bu iki değişkenden kuruyor.
-          @degisken.yaz("cursorTheme", t)
-          @degisken.yaz("cursorSize", b)
-          bildir("Yeni açılan uygulamalar da bu imleci kullanacak")
+      boyutlar = (Imlec::BOYUTLAR | [depo.al["boyut"]]).sort
+      boyut = secim_satiri("Boyut", boyutlar.map { |b| "#{b} px" }, boyutlar.index(depo.al["boyut"]))
+      boyut.signal_connect("notify::selected") { degisti(IMLEC, depo.al.merge("boyut" => boyutlar[boyut.selected])) unless @sessiz }
+      b = grup_yap(nil, "Açık olan bazı uygulamalar yeni imleci yeniden açılınca gösterir.")
+      b.add(boyut)
+      goster = lambda do
+        im = depo.al
+        kartlar.each { |ad, k| ad == im["tema"] ? k.add_css_class("secili") : k.remove_css_class("secili") }
+        sessizce { boyut.selected = boyutlar.index(im["boyut"]) || boyut.selected }
+      end
+      goster.call
+      @tazele[IMLEC.kimlik] = goster
+      [g, b]
+    end
+
+    def imlec_karti(tema)
+      d = Gtk::Button.new
+      %w[duvar imlec-karti].each { |c| d.add_css_class(c) }
+      ornek = Gtk::Box.new(:horizontal, 10)
+      ornek.halign = :center
+      Imlec::ORNEKLER.each do |adlar|
+        y = Imlec.ornek_dosyasi(tema.klasor, adlar)
+        r = y && Imlec.goruntu(y, 32) or next
+        im = Gtk::Image.new
+        im.pixel_size = 32
+        im.paintable = Gdk::MemoryTexture.new(r.en, r.boy, :b8g8r8a8_premultiplied, GLib::Bytes.new(r.pikseller), r.en * 4)
+        ornek.append(im)
+      end
+      ad = Gtk::Label.new(tema.baslik)
+      ad.ellipsize = :end
+      ic = Gtk::Box.new(:vertical, 12)
+      [ornek, ad].each { |x| ic.append(x) }
+      d.child = ic
+      d.tooltip_text = tema.klasor
+      d
+    end
+
+    def imlec_paketi_sec
+      s = Gtk::FileDialog.new
+      s.title = "İmleç paketi seç"
+      f = Gtk::FileFilter.new
+      f.name = "Paketler (.tar.gz, .tar.xz, .zip)"
+      %w[*.tar.gz *.tgz *.tar.xz *.txz *.tar.zst *.tar.bz2 *.tar *.zip *.7z].each { |k| f.add_pattern(k) }
+      s.default_filter = f
+      s.open(@pencere, nil) do |_, sonuc|
+        yol = begin
+          s.open_finish(sonuc).path
+        rescue Gtk::DialogError, GLib::Error
+          nil # vazgeçildi
         end
+        imlec_kur(yol) if yol
       end
-      [tema, boyut].each do |w|
-        w.signal_connect("notify::selected") { yaz.call }
-        g.add(w)
+    end
+
+    def imlec_kur(yol)
+      arkada(-> { Imlec.kur(yol) }) do |adlar|
+        bildir("Kuruldu: #{adlar.join(", ")}")
+        sayfayi_yenile(:imlec)
       end
-      [g]
     end
 
     # --- Uygulamalar ---

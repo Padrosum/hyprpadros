@@ -98,6 +98,15 @@ module HyprPadros
       end
     end
 
+    sayfa :imlec, "Fare imleci", "input-mouse-symbolic", "Görünüm" do
+      ozel :imlec, "İmleç teması", "İmleç boyutu", "İmleç kur", "Cursor", "Bibata"
+      grup "Davranış" do
+        sayi "cursor:inactive_timeout", 0..30, "Durunca gizle", "0 hiç gizlemez", birim: "sn"
+        ac "cursor:hide_on_key_press", "Yazarken gizle"
+        ac "cursor:no_warps", "Odak değişince imleci taşıma"
+      end
+    end
+
     sayfa :masaustu, "Masaüstü öğeleri", "preferences-system-time-symbolic", "Görünüm" do
       grup "Masaüstü saati" do
         ac "background.desktopClock.enabled", "Saati göster"
@@ -222,12 +231,6 @@ module HyprPadros
         ac "input:left_handed", "Solak düzen"
         sec "input:follow_mouse", { 0 => "Tıklayınca", 1 => "Üzerine gelince", 2 => "Ayrık: klavye tıklananda", 3 => "Tamamen ayrı" }, "Pencere odağı"
         ac "misc:middle_click_paste", "Orta tuşla yapıştır"
-      end
-      ozel :imlec, "İmleç teması", "İmleç boyutu"
-      grup "İmleç" do
-        sayi "cursor:inactive_timeout", 0..30, "Durunca gizle", "0 hiç gizlemez", birim: "sn"
-        ac "cursor:hide_on_key_press", "Yazarken gizle"
-        ac "cursor:no_warps", "Odak değişince imleci taşıma"
       end
       grup "Dokunmatik yüzey" do
         ac "touchpadDisableTyping", "Yazarken kapat"

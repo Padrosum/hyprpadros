@@ -13,6 +13,7 @@ module HyprPadros
       .duvar:hover { border-color: alpha(var(--accent-color), .5); }
       .duvar.secili { border-color: var(--accent-color); }
       .duvar picture { border-radius: 12px; }
+      .imlec-karti { padding: 18px 12px 12px; background: var(--card-bg-color); }
       .renk-karti { border-radius: 16px; padding: 12px 14px; border: 2px solid transparent; }
       .renk-karti.secili { border-color: var(--accent-color); }
       .tus { font-family: monospace; font-size: .85em; font-weight: 600; padding: 3px 8px; border-radius: 7px;

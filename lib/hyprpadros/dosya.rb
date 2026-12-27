@@ -3,7 +3,7 @@ require "fileutils"
 require "json"
 
 module HyprPadros
-  SURUM = "1.1.0"
+  SURUM = "1.2.0"
   KOK = File.expand_path("../..", __dir__)
 
   # Kullanıcıya olduğu gibi gösterilebilecek hata.

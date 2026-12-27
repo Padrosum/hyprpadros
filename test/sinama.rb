@@ -3,7 +3,7 @@
 # Ekransız sınamalar: ruby test/sinama.rb
 require "tmpdir"
 require "etc"
-%w[kabuk degiskenler ekranlar kisayollar superwhisper sayfalar denetim].each { |d| require_relative "../lib/hyprpadros/#{d}" }
+%w[kabuk degiskenler ekranlar kisayollar superwhisper imlec sayfalar denetim].each { |d| require_relative "../lib/hyprpadros/#{d}" }
 include HyprPadros
 
 $say = 0
@@ -24,6 +24,37 @@ end
 Dir.mktmpdir do |ev|
   ENV.update("HOME" => ev, "XDG_CONFIG_HOME" => nil, "XDG_STATE_HOME" => nil, "XDG_DATA_HOME" => nil,
              "XDG_CACHE_HOME" => nil, "HYPRLAND_INSTANCE_SIGNATURE" => nil)
+
+  # İmleç: Xcursor okuma ve paketten kurma
+  kare = ->(b, renk) { [36, 0xfffd0002, b, 1, b, b, 0, 0, 0].pack("V9") + renk * (b * b) }
+  xcur = lambda do |*b|
+    yer = 16 + (12 * b.size)
+    toc = b.map { |x| [0xfffd0002, x, yer].pack("V3").tap { yer += 36 + (x * x * 4) } }.join
+    "Xcur".b + [16, 0x10000, b.size].pack("V3") + toc + b.map { |x| kare.call(x, [x, 0, 0, 255].pack("C4")) }.join
+  end
+  File.binwrite(d = File.join(ev, "x"), xcur.call(24, 32, 48))
+  esit [32, 48, 48, 24], [30, 48, 99, 8].map { |b| Imlec.goruntu(d, b).en }, "uygun imleç boyutu"
+  esit 32, Imlec.goruntu(d, 32).pikseller.getbyte(0), "doğru kare okundu"
+  File.binwrite(d, xcur.call(24)[0, 100])
+  esit nil, Imlec.goruntu(d, 24), "yarım dosya"
+  File.write(d, "resim değil")
+  esit nil, Imlec.goruntu(d, 24), "bozuk dosya"
+  FileUtils.mkdir_p(c = File.join(ev, "paket", "Güzel İmleç", "cursors"))
+  File.binwrite(File.join(c, "left_ptr"), xcur.call(24))
+  File.symlink("left_ptr", File.join(c, "default"))
+  File.symlink("/etc/passwd", File.join(c, "text"))
+  File.write(File.join(c, "../index.theme"), "[Icon Theme]\nName=Güzel\n")
+  system("tar", "-czf", "#{ev}/p.tar.gz", "-C", "#{ev}/paket", ".") or abort "tar"
+  adlar = Imlec.kur("#{ev}/p.tar.gz")
+  esit 1, adlar.size, "paketten bir tema kuruldu"
+  esit true, adlar[0].match?(Imlec::AD), "tema adı güvenli"
+  esit "Güzel", Imlec.temalar.find { |t| t.ad == adlar[0] }&.baslik, "kurulan tema listede"
+  k = File.join(ev, ".icons", adlar[0], "cursors")
+  esit [true, false], [File.symlink?("#{k}/default"), File.symlink?("#{k}/text")], "dışarı çıkan bağ atıldı, içerideki kaldı"
+  esit [adlar[0]], Dir.children("#{ev}/.icons"), "geçici klasör kalmadı"
+  hata_verir("ikinci kurulum") { Imlec.kur("#{ev}/p.tar.gz") }
+  File.write("#{ev}/bos.zip", "x")
+  hata_verir("bozuk paket") { Imlec.kur("#{ev}/bos.zip") }
 
   # Lua üretimi
   esit 'hl({ "a\\"b\\\\" })', "hl(#{Lua.kaynak(['a"b\\'])})", "Lua metin kaçışı"

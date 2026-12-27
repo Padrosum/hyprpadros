@@ -25,6 +25,14 @@ module HyprPadros
     def adlar = @varsayilan.keys
 
     def yaz(ad, deger) = duzenle { |t| t.yaz(ad, deger) }
+
+    def hepsini_yaz(degerler)
+      duzenle do |t|
+        degerler.each { |ad, d| t.yaz(ad, d) }
+        t
+      end
+    end
+
     def sifirla(ad) = ham(ad).nil? ? nil : duzenle { |t| t.sil(ad) }
 
     private

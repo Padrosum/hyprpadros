@@ -35,6 +35,10 @@ HYPRPADROS_DENEME=1 ruby test/arayuz.rb    # ayrı bir Hyprland oturumunda; ayar
 HYPRPADROS_DENEME=1 ruby test/canli.rb     # aynı şekilde
 ```
 
+## Fare imleci
+
+Kurulu imleç temaları önizlemeleriyle listelenir. İndirilen paketler (`.tar.gz`, `.tar.xz`, `.zip`) artı düğmesiyle `~/.icons` altına kurulur; bunun için `bsdtar` (libarchive) gerekir.
+
 ## Superwhisper
 
 Kuruluysa Kısayollar sayfasında sesle yazma tuşları da görünür. Değerleri `superwhisper shortcuts` komutu tutar. Superwhisper tuşlarını `~/.config/hypr/bindings.lua` dosyasına yazar; Caelestia bunu yüklemediği için HyprPadros yükler.
