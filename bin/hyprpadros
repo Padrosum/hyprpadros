@@ -1,5 +1,6 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
+# SPDX-License-Identifier: GPL-3.0-or-later
 require_relative "../lib/hyprpadros/sayfalar"
 require_relative "../lib/hyprpadros/dosya"
 
@@ -51,6 +52,8 @@ hakkinda.signal_connect("activate") do
   d.application_icon = "uk.padrosum.HyprPadros"
   d.version = HyprPadros::SURUM
   d.developer_name = "Padros"
+  d.website = "https://github.com/Padrosum/hyprpadros"
+  d.license_type = :gpl_3_0
   d.comments = "Hyprland ve Caelestia için ayarlar"
   d.present(uygulama.active_window)
 end

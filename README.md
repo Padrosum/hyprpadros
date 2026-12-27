@@ -3,10 +3,13 @@
 Hyprland ve Caelestia kabuğu için Türkçe ayarlar uygulaması. Ruby, GTK 4 ve libadwaita ile yazıldı; renklerini Caelestia'nın o anki temasından alır.
 
 ```sh
+git clone https://github.com/Padrosum/hyprpadros && cd hyprpadros
 ./kur.sh            # bu kullanıcı için kurar
 hyprpadros          # açar
 hyprpadros --denetle
 ```
+
+Gerekenler: Hyprland (Lua ayarlı, 0.57 ile sınandı), Caelestia 2.6, Ruby 3.4, GTK 4, libadwaita ve `lua`.
 
 ## Ayarlar nereye yazılıyor?
 
@@ -31,3 +34,7 @@ ruby test/sinama.rb                        # ekransız
 HYPRPADROS_DENEME=1 ruby test/arayuz.rb    # ayrı bir Hyprland oturumunda; ayarları değiştirir
 HYPRPADROS_DENEME=1 ruby test/canli.rb     # aynı şekilde
 ```
+
+## Lisans
+
+GPL-3.0-or-later, bkz. [LICENSE](LICENSE). `sema/kabuk.json` [Caelestia kabuğunun](https://github.com/caelestia-dots/shell) (GPL-3.0) kaynağından, `sema/hypr.json` `python-hyprland-schema` paketinden (MIT, © 2026 Ivo Šmerek) üretildi. HyprPadros bu projelerden bağımsızdır.
