@@ -46,6 +46,10 @@ module HyprPadros
 
     ADLAR = GRUPLAR.values.reduce(:merge).freeze
 
+    # Hyprland Türkçe harfleri kendi yazımıyla değil, xkb adıyla tanır.
+    TURKCE = { "ş" => "scedilla", "ı" => "idotless", "ğ" => "gbreve", "ü" => "udiaeresis", "ö" => "odiaeresis", "ç" => "ccedilla" }.freeze
+    BUYUK = { "Ş" => "ş", "Ğ" => "ğ", "Ü" => "ü", "Ö" => "ö", "Ç" => "ç", "İ" => "i" }.freeze
+
     module_function
 
     # "shift+super + a" -> "SUPER + SHIFT + A"; tanınmayan biçimde nil.
@@ -55,6 +59,8 @@ module HyprPadros
 
       *mod, tus = p
       mod = mod.map { |m| { "CONTROL" => "CTRL", "WIN" => "SUPER", "MOD4" => "SUPER" }.fetch(m.upcase, m.upcase) }
+      tus = BUYUK.fetch(tus, tus)
+      tus = TURKCE.fetch(tus, tus)
       return unless mod.all? { |m| DEGISTIRICILER.key?(m) } && tus.match?(/\A[\w:]+\z/)
 
       tus = tus.upcase if tus.size == 1
@@ -68,18 +74,30 @@ module HyprPadros
       [mod.sum { |m| DEGISTIRICILER[m] }, tus.downcase]
     end
 
-    # Bu tuşu kullanan başka bir kısayolun adı; yoksa nil.
+    # Ekranda gösterilen hâli: "SUPER + scedilla" -> "SUPER + Ş"
+    def goster(metin) = metin.to_s.gsub(/[a-z]+\z/) { |x| (h = TURKCE.key(x)) ? (h == "ı" ? "I (ı)" : BUYUK.key(h)) : x }
+
+    # Bu tuşu kullanan başka kısayol: [tür, ad, etiket]; yoksa nil.
+    # :degisken ve :kisisel buradan kaldırılabilir; :sabit yalnız bildirilir.
     def cakisma(metin, degiskenler, hypr, haric: nil)
       a = anahtar(metin) or return
-      RAKAMLI.each do |ad, b|
-        next unless a[1].match?(/\A\d\z/)
-        return b if ad != haric && anahtar("#{degiskenler.al(ad)} + #{a[1]}") == a
-      end
-      ADLAR.each { |ad, b| return b if ad != haric && Array(degiskenler.al(ad)).any? { |t| anahtar(t) == a } }
-      hypr.durum["kisayollar"].each { |k| return k["ad"] || k["komut"] if k["tus"] != haric && anahtar(k["tus"]) == a }
-      return "Pencere odağı / taşıma (sabit)" if %w[left right up down].include?(a[1]) && [64, 65].include?(a[0])
+      return if haric && Array(degiskenler.al(haric)).any? { |t| anahtar(t) == a }
 
-      nil
+      ADLAR.each { |ad, b| return [:degisken, ad, b] if ad != haric && Array(degiskenler.al(ad)).any? { |t| anahtar(t) == a } }
+      hypr.durum["kisayollar"].each { |k| return [:kisisel, k["tus"], k["komut"]] if anahtar(k["tus"]) == a }
+      RAKAMLI.each { |ad, b| return [:sabit, ad, b] if a[1].match?(/\A\d\z/) && anahtar("#{degiskenler.al(ad)} + #{a[1]}") == a }
+      return [:sabit, nil, "Pencere odağı / taşıma"] if %w[left right up down].include?(a[1]) && [64, 65].include?(a[0])
+
+      [:sabit, nil, "Caelestia, HyprMod ya da hypr-user.lua"] if canli?(a)
+    end
+
+    def canli?(anahtar)
+      return false unless Soket.var?
+
+      Soket.json("binds").any? do |b|
+        tus = b["keycode"].to_i.positive? ? "code:#{b["keycode"]}" : b["key"].to_s.downcase
+        [b["modmask"], tus] == anahtar && b["submap"].to_s.empty?
+      end
     end
   end
 end

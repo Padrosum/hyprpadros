@@ -643,30 +643,33 @@ module HyprPadros
     end
 
     def tus_etiketi(metin)
-      e = Gtk::Label.new(metin.to_s.empty? ? "yok" : metin)
+      e = Gtk::Label.new(metin.to_s.empty? ? "yok" : Kisayollar.goster(metin))
       e.add_css_class("tus")
       e.valign = :center
       e
     end
 
+    # Her tuş ayrı bir düğmedir: tıklayınca o tuş değişir ya da kaldırılır; artı yenisini ekler.
     def kisayol_satiri(ad, etiket)
       r = eylem_satiri(etiket)
       kutu = Gtk::Box.new(:horizontal, 6)
+      kutu.valign = :center
       r.add_suffix(kutu)
+      r.add_suffix(dugme("list-add-symbolic", "Bir tuş daha ekle") { kisayol_duzenle(ad, etiket, nil) })
       sifir = dugme("edit-undo-symbolic", "Varsayılana dön") { sifirla(Sayfalar::Satir.new(depo: :degisken, yol: ad)) }
-      r.add_suffix(dugme("document-edit-symbolic", "Değiştir") do
-        tus_yakala(etiket, Array(@degisken.al(ad)).first, haric: ad) do |yeni|
-          diger = Array(@degisken.al(ad)).drop(1).reject { |t| Kisayollar.anahtar(t) == Kisayollar.anahtar(yeni) }
-          degisti(Sayfalar::Satir.new(depo: :degisken, yol: ad, tur: :tus), diger.empty? ? yeni : [yeni, *diger])
-        end
-      end)
       r.add_suffix(sifir)
       goster = lambda do
         while (c = kutu.first_child) do kutu.remove(c) end
-        l = Array(@degisken.al(ad))
-        l.first(2).each { |t| kutu.append(tus_etiketi(t)) }
-        kutu.append(tus_etiketi("+#{l.size - 2}")) if l.size > 2
-        kutu.tooltip_text = l.join("\n")
+        kisayol_tuslari(ad).each_with_index do |t, i|
+          d = Gtk::Button.new
+          d.child = tus_etiketi(t)
+          %w[flat tus-dugmesi].each { |c| d.add_css_class(c) }
+          d.tooltip_text = "Değiştir ya da kaldır"
+          d.signal_connect("clicked") { guvenli { kisayol_duzenle(ad, etiket, i) } }
+          kutu.append(d)
+        end
+        kutu.append(tus_etiketi(nil)) if kisayol_tuslari(ad).empty?
+        r.title_lines = 1
         sifir.visible = !@degisken.ham(ad).nil?
       end
       goster.call
@@ -675,20 +678,51 @@ module HyprPadros
       r
     end
 
+    def kisayol_tuslari(ad) = Array(@degisken.al(ad)).reject { |t| t.to_s.strip.empty? }
+
+    def kisayol_yaz(ad, liste)
+      liste = liste.uniq { |t| Kisayollar.anahtar(t) || t }
+      degisti(Sayfalar::Satir.new(depo: :degisken, yol: ad, tur: :tus), liste.size > 1 ? liste : liste.first.to_s)
+    end
+
+    def kisayol_duzenle(ad, etiket, sira)
+      l = kisayol_tuslari(ad)
+      kaldir = sira && -> { kisayol_yaz(ad, l.reject.with_index { |_, i| i == sira }) }
+      tus_yakala(etiket, sira && l[sira], haric: ad, kaldir:) do |yeni|
+        sira ? l[sira] = yeni : l << yeni
+        kisayol_yaz(ad, l)
+      end
+    end
+
+    # Aynı tuş iki işi birden yapmasın diye eski sahibinden alınır.
+    def tusu_bosalt(tus, haric)
+      while (c = Kisayollar.cakisma(tus, @degisken, @hypr, haric:))
+        tur, ad, etiket = c
+        a = Kisayollar.anahtar(tus)
+        case tur
+        when :degisken then kisayol_yaz(ad, kisayol_tuslari(ad).reject { |t| Kisayollar.anahtar(t) == a })
+        when :kisisel then @hypr.liste_yaz("kisayollar", @hypr.durum["kisayollar"].reject { |k| Kisayollar.anahtar(k["tus"]) == a })
+        else return
+        end
+        # Yazılamadıysa (hata bildirildi) döngüde kalma.
+        return if Kisayollar.cakisma(tus, @degisken, @hypr, haric:)&.first(2) == [tur, ad]
+
+        bildir("#{Kisayollar.goster(tus)} artık “#{etiket}” için kullanılmıyor")
+      end
+    end
+
     def kisayol_ekle
       uygulama_sec("Kısayol hangi komutu çalıştırsın?", "") do |komut|
         tus_yakala(komut, nil) do |tus|
-          a = Kisayollar.anahtar(tus)
-          l = @hypr.durum["kisayollar"].reject { |k| Kisayollar.anahtar(k["tus"]) == a }
-          @hypr.liste_yaz("kisayollar", l + [{ "tus" => tus, "komut" => komut }])
+          @hypr.liste_yaz("kisayollar", @hypr.durum["kisayollar"] + [{ "tus" => tus, "komut" => komut }])
           sayfayi_yenile(:kisayollar)
         end
       end
     end
 
     # Tuş birleşimini dinler. Hyprland'in kendi kısayolları bu sırada geçici olarak susturulur.
-    def tus_yakala(baslik, simdiki, haric: nil)
-      d = Adwaita::AlertDialog.new(baslik, "Yeni tuşlara basın ya da aşağıya yazın.")
+    def tus_yakala(baslik, simdiki, haric: nil, kaldir: nil)
+      d = Adwaita::AlertDialog.new(baslik, "Yeni tuşlara SUPER, CTRL ya da ALT ile birlikte basın. İsterseniz aşağıya da yazabilirsiniz.")
       giris = Adwaita::EntryRow.new
       giris.title = "Tuşlar (örneğin SUPER + B)"
       giris.text = simdiki.to_s
@@ -704,33 +738,56 @@ module HyprPadros
       [kutu, uyari].each { |x| ic.append(x) }
       d.extra_child = ic
       d.add_response("vazgec", "Vazgeç")
+      if kaldir
+        d.add_response("kaldir", "Kaldır")
+        d.set_response_appearance("kaldir", :destructive)
+      end
       d.add_response("tamam", "Kaydet")
       d.set_response_appearance("tamam", :suggested)
       bak = lambda do
         duz = Kisayollar.duzelt(giris.text)
         c = duz && Kisayollar.cakisma(duz, @degisken, @hypr, haric:)
         uyari.text = if duz.nil? then giris.text.empty? ? "" : "Bu biçim tanınmadı."
-                     elsif c then "Bu tuşlar şu an “#{c}” için kullanılıyor. Kaydederseniz ikisi birden çalışabilir."
-                     else ""
+                     elsif c.nil? then ""
+                     elsif c[0] == :sabit then "Bu tuşlar buradan değiştirilemeyen bir kısayolda da var (#{c[2]}). Kaydederseniz ikisi birden çalışır."
+                     else "Bu tuşlar şu an “#{c[2]}” için kullanılıyor. Kaydederseniz oradan kaldırılır."
                      end
+        uyari.visible = !uyari.text.empty?
         d.set_response_enabled("tamam", !duz.nil?)
       end
-      giris.signal_connect("notify::text") { bak.call }
+      giris.signal_connect("notify::text") { guvenli { bak.call } }
       bak.call
       dinle = Gtk::EventControllerKey.new
       dinle.propagation_phase = :capture
+      tek_super = false
       dinle.signal_connect("key-pressed") do |_, tus, kod, durum|
+        tek_super = Gdk::Keyval.to_name(tus).to_s.start_with?("Super_")
         ad = olaydan_kisayol(tus, kod, durum)
         next false unless ad
 
         giris.text = ad
         true
       end
+      # Yalnız başlatıcı tek başına Super ile açılabilir; Caelestia bunu bırakınca çalışacak biçimde bağlıyor.
+      dinle.signal_connect("key-released") do |_, tus, *_|
+        giris.text = "SUPER + SUPER_L" if tek_super && haric == "kbLauncher" && Gdk::Keyval.to_name(tus) == "Super_L"
+        tek_super = false
+      end
       d.add_controller(dinle)
       yuzey = @pencere.surface
       yuzey.inhibit_system_shortcuts(nil) if yuzey.respond_to?(:inhibit_system_shortcuts)
       d.signal_connect("closed") { yuzey.restore_system_shortcuts if yuzey.respond_to?(:restore_system_shortcuts) }
-      d.signal_connect("response") { |_, y| guvenli { yield Kisayollar.duzelt(giris.text) } if y == "tamam" }
+      d.signal_connect("response") do |_, y|
+        guvenli do
+          case y
+          when "kaldir" then kaldir.call
+          when "tamam"
+            yeni = Kisayollar.duzelt(giris.text)
+            tusu_bosalt(yeni, haric)
+            yield yeni
+          end
+        end
+      end
       d.present(@pencere)
       d.focus = nil
     end
@@ -742,9 +799,11 @@ module HyprPadros
       durum = durum.to_i
       mod = MASKE.select { |_, m| durum.anybits?(m) }.keys
       ad = Gdk::Keyval.to_name(tus).to_s
-      return if ad.match?(/\A(Shift|Control|Alt|Super|Meta|Hyper|ISO|Caps|Num)_/)
+      return if ad.match?(/\A(Shift|Control|Alt|Super|Meta|Hyper|ISO_Level|Caps|Num)_/)
 
-      ozel = ad.match?(/\A(F\d+|XF86.*|Print|Pause|Insert|Home|End|Page_.*)\z/)
+      ad = "Tab" if ad == "ISO_Left_Tab" # Shift + Tab böyle gelir
+
+      ozel = ad.match?(/\A(F\d+|XF86.*|Print|Pause|Menu|Scroll_Lock|Insert|Home|End|Page_.*)\z/)
       return if (mod - ["SHIFT"]).empty? && !ozel
 
       ad = ad.upcase if ad.match?(/\A[a-zA-Z]\z/)

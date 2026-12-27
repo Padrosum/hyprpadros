@@ -17,6 +17,7 @@ module HyprPadros
       .renk-karti.secili { border-color: var(--accent-color); }
       .tus { font-family: monospace; font-size: .85em; font-weight: 600; padding: 3px 8px; border-radius: 7px;
              background: alpha(currentColor, .1); box-shadow: inset 0 -2px alpha(currentColor, .12); }
+      .tus-dugmesi { padding: 2px; min-height: 0; min-width: 0; border-radius: 9px; }
       .deger { font-feature-settings: "tnum"; min-width: 58px; }
       .vurgu { background: alpha(var(--accent-color), .22); transition: background 200ms; }
       .bolum-adi { font-size: .8em; font-weight: 700; opacity: .6; }

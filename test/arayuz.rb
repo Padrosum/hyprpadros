@@ -86,11 +86,7 @@ u.signal_connect("activate") do |x|
       esit ["tr", ""], [secenek("input:kb_layout"), secenek("input:kb_variant")], "Q klavyeye dönüş"
       w.git(:kisayollar)
     }],
-    [900, lambda {
-      w.send(:tus_yakala, "Tarayıcı", "SUPER + W", haric: "kbBrowser") do |t|
-        w.degisti(Sayfalar::Satir.new(depo: :degisken, yol: "kbBrowser", tur: :tus), t)
-      end
-    }],
+    [900, -> { w.kisayol_duzenle("kbBrowser", "Tarayıcı", 0) }],
     [900, -> { spawn("wtype", "-M", "logo", "-k", "t", "-m", "logo") }],
     [700, lambda {
       g = bul(diyalog.call, Adwaita::EntryRow)
@@ -108,9 +104,47 @@ u.signal_connect("activate") do |x|
       esit true, Soket.json("binds").any? { |b| b["modmask"] == 65 && b["key"].casecmp?("b") }, "Hyprland yeni kısayolu tanıyor"
       w.geri_al
       esit nil, Degiskenler.new.ham("kbBrowser"), "kısayol geri alındı"
+      w.kisayol_duzenle("kbNextWs", "Sonraki alan", 1)
+    }],
+    [700, -> { spawn("wtype", "-M", "logo", "-k", "e", "-m", "logo") }],
+    [600, -> { bul(diyalog.call, Gtk::Button) { |b| b.label == "Kaydet" }.activate }],
+    [1200, lambda {
+      v = Degiskenler.new
+      esit ["SUPER + mouse_down", "SUPER + E", "SUPER + Page_Down"], v.al("kbNextWs"), "ikinci tuş değişti, ötekiler durdu"
+      esit "", v.al("kbFileExplorer"), "tuş eski sahibinden alındı"
+      esit 1, Soket.json("binds").count { |b| b["modmask"] == 64 && b["key"].casecmp?("e") }, "tuş tek işe bağlı"
+      2.times { w.geri_al }
+      esit [nil, nil], [Degiskenler.new.ham("kbNextWs"), Degiskenler.new.ham("kbFileExplorer")], "ikisi de geri alındı"
+      w.kisayol_duzenle("kbWindowCyclePrev", "Önceki pencere", 0)
+    }],
+    [700, -> { spawn("wtype", "-M", "ctrl", "-M", "shift", "-k", "ISO_Left_Tab", "-m", "shift", "-m", "ctrl") }],
+    [600, lambda {
+      esit "CTRL + SHIFT + Tab", bul(diyalog.call, Adwaita::EntryRow).text, "Shift + Tab yakalandı"
+      bul(diyalog.call, Gtk::Button) { |b| b.label == "Kaldır" }.activate
+    }],
+    [900, lambda {
+      esit "", Degiskenler.new.al("kbWindowCyclePrev"), "kısayol kaldırıldı"
+      esit "", Soket.hatalar, "boş kısayolda Hyprland hatasız"
+      w.geri_al
+      w.kisayol_duzenle("kbLauncher", "Başlatıcı", 0)
+      bul(diyalog.call, Adwaita::EntryRow).text = "SUPER + ş"
+    }],
+    [500, -> { bul(diyalog.call, Gtk::Button) { |b| b.label == "Kaydet" }.activate }],
+    [900, lambda {
+      esit true, Soket.json("binds").any? { |b| b["modmask"] == 64 && b["key"] == "scedilla" }, "Türkçe harfli kısayol bağlandı"
+      w.kisayol_duzenle("kbLauncher", "Başlatıcı", 0)
+    }],
+    [700, -> { spawn("wtype", "-k", "Super_L") }],
+    [600, lambda {
+      esit "SUPER + SUPER_L", bul(diyalog.call, Adwaita::EntryRow).text, "tek başına Super başlatıcıya atanabiliyor"
+      bul(diyalog.call, Gtk::Button) { |b| b.label == "Vazgeç" }.activate
+      w.geri_al
       h = w.instance_variable_get(:@hypr)
       h.liste_yaz("kisayollar", [{ "tus" => "SUPER + F9", "komut" => "touch #{Yol.onbellek("f9")}" }])
       esit true, Soket.json("binds").any? { |b| b["key"].casecmp?("F9") }, "kişisel kısayol bağlandı"
+    }],
+    # Tuş yakalama penceresi kapanana kadar Hyprland kısayolları susturulmuş durumda.
+    [700, lambda {
       spawn("wtype", "-M", "logo", "-k", "F9", "-m", "logo")
       w.git(:kilit)
     }],

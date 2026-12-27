@@ -80,11 +80,14 @@ Dir.mktmpdir do |ev|
   esit "SUPER + T", d.al("kbTerminal"), "değişken sıfırlanır"
   h = Hypr.new
   esit "SUPER + SHIFT + A", Kisayollar.duzelt("shift+super + a"), "kısayol biçimi"
+  esit "SUPER + scedilla", Kisayollar.duzelt("super + Ş"), "Türkçe harf"
+  esit "SUPER + Ş", Kisayollar.goster("SUPER + scedilla"), "Türkçe harf gösterimi"
+  esit "SUPER + Tab", Kisayollar.goster("SUPER + Tab"), "öteki adlar değişmez"
   esit nil, Kisayollar.duzelt("SUPER + "), "eksik kısayol"
   esit nil, Kisayollar.duzelt("HYPER + A"), "bilinmeyen değiştirici"
-  esit "Ekranı kilitle", Kisayollar.cakisma("ALT + z", d, h), "çakışma"
+  esit "Ekranı kilitle", Kisayollar.cakisma("ALT + z", d, h)&.last, "çakışma"
   esit nil, Kisayollar.cakisma("ALT + z", d, h, haric: "kbLock"), "kendisiyle çakışmaz"
-  esit "Alana git", Kisayollar.cakisma("SUPER + 3", d, h), "rakam çakışması"
+  esit "Alana git", Kisayollar.cakisma("SUPER + 3", d, h)&.last, "rakam çakışması"
 
   # üretilen Lua dosyası
   File.write(Yol.hyprland, "-- asıl\n")
