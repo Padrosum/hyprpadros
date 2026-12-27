@@ -3,7 +3,7 @@
 # Ekransız sınamalar: ruby test/sinama.rb
 require "tmpdir"
 require "etc"
-%w[kabuk degiskenler ekranlar kisayollar sayfalar denetim].each { |d| require_relative "../lib/hyprpadros/#{d}" }
+%w[kabuk degiskenler ekranlar kisayollar superwhisper sayfalar denetim].each { |d| require_relative "../lib/hyprpadros/#{d}" }
 include HyprPadros
 
 $say = 0
@@ -83,6 +83,12 @@ Dir.mktmpdir do |ev|
   esit "SUPER + scedilla", Kisayollar.duzelt("super + Ş"), "Türkçe harf"
   esit "SUPER + Ş", Kisayollar.goster("SUPER + scedilla"), "Türkçe harf gösterimi"
   esit "SUPER + Tab", Kisayollar.goster("SUPER + Tab"), "öteki adlar değişmez"
+  { "super + shift + b" => "Super+Shift+B", "F9" => "F9", "rightcontrol" => "RightControl", "CTRL+space" => "Ctrl+Space", "esc" => "Escape",
+    "SUPER + 1" => "Super+1", "B" => nil, "SHIFT + B" => nil, "SUPER + ş" => nil, "SUPER + code:87" => nil, "F25" => nil, "" => nil, "SUPER + " => nil }.each do |g, b|
+    esit b, Superwhisper.duzelt(g), "Superwhisper biçimi #{g.inspect}"
+  end
+  esit "Sağ Super", Superwhisper.goster("RightSuper"), "Superwhisper tek tuş gösterimi"
+  esit "SUPER + SHIFT + B", Superwhisper.goster("Super+Shift+B"), "Superwhisper gösterimi"
   esit nil, Kisayollar.duzelt("SUPER + "), "eksik kısayol"
   esit nil, Kisayollar.duzelt("HYPER + A"), "bilinmeyen değiştirici"
   esit "Ekranı kilitle", Kisayollar.cakisma("ALT + z", d, h)&.last, "çakışma"

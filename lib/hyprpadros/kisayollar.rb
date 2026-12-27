@@ -78,13 +78,14 @@ module HyprPadros
     def goster(metin) = metin.to_s.gsub(/[a-z]+\z/) { |x| (h = TURKCE.key(x)) ? (h == "ı" ? "I (ı)" : BUYUK.key(h)) : x }
 
     # Bu tuşu kullanan başka kısayol: [tür, ad, etiket]; yoksa nil.
-    # :degisken ve :kisisel buradan kaldırılabilir; :sabit yalnız bildirilir.
-    def cakisma(metin, degiskenler, hypr, haric: nil)
+    # :degisken, :kisisel ve :superwhisper buradan kaldırılabilir; :sabit yalnız bildirilir.
+    def cakisma(metin, degiskenler, hypr, haric: nil, sw: nil)
       a = anahtar(metin) or return
       return if haric && Array(degiskenler.al(haric)).any? { |t| anahtar(t) == a }
 
       ADLAR.each { |ad, b| return [:degisken, ad, b] if ad != haric && Array(degiskenler.al(ad)).any? { |t| anahtar(t) == a } }
       hypr.durum["kisayollar"].each { |k| return [:kisisel, k["tus"], k["komut"]] if anahtar(k["tus"]) == a }
+      if (id = sw&.tutan(a)) then return [:superwhisper, id, "Superwhisper: #{Superwhisper::TUSLAR[id][0]}"] end
       RAKAMLI.each { |ad, b| return [:sabit, ad, b] if a[1].match?(/\A\d\z/) && anahtar("#{degiskenler.al(ad)} + #{a[1]}") == a }
       return [:sabit, nil, "Pencere odağı / taşıma"] if %w[left right up down].include?(a[1]) && [64, 65].include?(a[0])
 

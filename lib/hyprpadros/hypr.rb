@@ -167,6 +167,11 @@ module HyprPadros
         @durum["baslangic"].each { |x| b << "    hl.exec_cmd(#{Lua.metin(x["komut"])})" }
         b << "end)"
       end
+      if @durum["superwhisper"]
+        b << "-- Superwhisper tuşlarını bu dosyaya yazar"
+        b << "local sw = #{Lua.metin(Yol.ayar("hypr", "bindings.lua"))}"
+        b << 'local f = io.open(sw); if f then f:close(); dofile(sw) end'
+      end
       "#{b.join("\n")}\n"
     end
   end

@@ -247,7 +247,7 @@ module HyprPadros
     end
 
     sayfa :kisayollar, "Kısayollar", "preferences-desktop-keyboard-shortcuts-symbolic", "Masaüstü" do
-      ozel :kisayollar, *(defined?(Kisayollar) ? Kisayollar::ADLAR.values : [])
+      ozel :kisayollar, *(defined?(Kisayollar) ? Kisayollar::ADLAR.values + ["Superwhisper", "Sesle yazma", "Dikte"] : [])
     end
 
     sayfa :uygulamalar, "Uygulamalar ve başlangıç", "view-app-grid-symbolic", "Masaüstü" do

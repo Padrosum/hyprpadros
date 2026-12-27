@@ -35,6 +35,10 @@ HYPRPADROS_DENEME=1 ruby test/arayuz.rb    # ayrı bir Hyprland oturumunda; ayar
 HYPRPADROS_DENEME=1 ruby test/canli.rb     # aynı şekilde
 ```
 
+## Superwhisper
+
+Kuruluysa Kısayollar sayfasında sesle yazma tuşları da görünür. Değerleri `superwhisper shortcuts` komutu tutar. Superwhisper tuşlarını `~/.config/hypr/bindings.lua` dosyasına yazar; Caelestia bunu yüklemediği için HyprPadros yükler.
+
 ## Lisans
 
 GPL-3.0-or-later, bkz. [LICENSE](LICENSE). `sema/kabuk.json` [Caelestia kabuğunun](https://github.com/caelestia-dots/shell) (GPL-3.0) kaynağından, `sema/hypr.json` `python-hyprland-schema` paketinden (MIT, © 2026 Ivo Šmerek) üretildi. HyprPadros bu projelerden bağımsızdır.

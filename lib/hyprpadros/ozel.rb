@@ -639,7 +639,88 @@ module HyprPadros
         girdiler.each { |ad, etiket| g.add(kisayol_satiri(ad, etiket)) }
         g
       end
-      [benim, *gruplar, rakam]
+      [benim, *superwhisper_grubu, *gruplar, rakam]
+    end
+
+    # --- Superwhisper ---
+
+    def superwhisper_grubu
+      return [] unless @sw.var?
+
+      g = grup_yap("Superwhisper", "Sesle yazma tuşları")
+      if @sw.hata
+        g.add(eylem_satiri("Tuşlar okunamadı", @sw.hata.message))
+        return [g]
+      end
+      unless @sw.bagli?
+        r = eylem_satiri("Tuşlar Hyprland'e bağlı değil", "Superwhisper'da seçili tuşlar şu an çalışmıyor")
+        d = Gtk::Button.new(label: "Bağla")
+        d.valign = :center
+        d.add_css_class("suggested-action")
+        d.signal_connect("clicked") do
+          guvenli do
+            @sw.bagla
+            bildir("Superwhisper tuşları bağlandı")
+            sayfayi_yenile(:kisayollar)
+          end
+        end
+        r.add_suffix(d)
+        g.add(r)
+      end
+      Superwhisper::TUSLAR.each { |id, (baslik, alt)| g.add(superwhisper_satiri(id, baslik, alt)) }
+      g.add(superwhisper_fare)
+      [g]
+    end
+
+    def superwhisper_satiri(id, baslik, alt)
+      r = eylem_satiri(baslik, alt)
+      d = Gtk::Button.new
+      %w[flat tus-dugmesi].each { |c| d.add_css_class(c) }
+      d.valign = :center
+      d.tooltip_text = "Değiştir ya da kaldır"
+      d.signal_connect("clicked") { guvenli { superwhisper_duzenle(id, baslik) } }
+      r.add_suffix(d)
+      goster = -> { d.child = tus_etiketi(@sw.al(id).empty? ? nil : Superwhisper.goster(@sw.al(id))) }
+      goster.call
+      @tazele["superwhisper:#{id}"] = goster
+      @satir["superwhisper:#{id}"] = r
+      r
+    end
+
+    def superwhisper_fare
+      secenek = Superwhisper::FARE.dup
+      simdi = @sw.al("mouse")
+      secenek[simdi] = simdi unless secenek.key?(simdi)
+      w = secim_satiri("Fareyle konuş", secenek.values, secenek.keys.index(simdi))
+      w.subtitle = "Yan düğmeyi basılı tutarak"
+      w.signal_connect("notify::selected") { superwhisper_yaz("mouse", secenek.keys[w.selected]) unless @sessiz }
+      @tazele["superwhisper:mouse"] = -> { sessizce { w.selected = secenek.keys.index(@sw.al("mouse")) || 0 } }
+      w
+    end
+
+    def superwhisper_yaz(id, deger)
+      bagliydi = @sw.bagli?
+      degisti(Sayfalar::Satir.new(depo: :superwhisper, yol: id, tur: :tus), deger)
+      GLib::Idle.add { sayfayi_yenile(:kisayollar); false } if !bagliydi && @sw.bagli?
+      @sw.al(id) == deger
+    end
+
+    def superwhisper_duzenle(id, baslik)
+      simdiki = @sw.al(id)
+      kaldir = simdiki.empty? ? nil : -> { superwhisper_yaz(id, "") }
+      tus_yakala(baslik, simdiki, kaldir:, sw: id) do |yeni|
+        next if yeni == simdiki
+
+        # Superwhisper başkasının tuttuğu tuşu almaz: önce boşalt, yine de olmazsa eski sahibine geri ver.
+        adim = @gecmis.size
+        kisisel = @hypr.durum["kisayollar"]
+        tusu_bosalt(yeni, nil, sw: id)
+        next if superwhisper_yaz(id, yeni)
+
+        @gecmis.pop if @gecmis.last&.first(2) == [:superwhisper, id]
+        geri_al while @gecmis.size > adim
+        @hypr.liste_yaz("kisayollar", kisisel) unless kisisel == @hypr.durum["kisayollar"]
+      end
     end
 
     def tus_etiketi(metin)
@@ -695,20 +776,30 @@ module HyprPadros
     end
 
     # Aynı tuş iki işi birden yapmasın diye eski sahibinden alınır.
-    def tusu_bosalt(tus, haric)
-      while (c = Kisayollar.cakisma(tus, @degisken, @hypr, haric:))
+    def tusu_bosalt(tus, haric, sw: nil)
+      while (c = tus_cakismasi(tus, haric, sw))
         tur, ad, etiket = c
         a = Kisayollar.anahtar(tus)
         case tur
         when :degisken then kisayol_yaz(ad, kisayol_tuslari(ad).reject { |t| Kisayollar.anahtar(t) == a })
         when :kisisel then @hypr.liste_yaz("kisayollar", @hypr.durum["kisayollar"].reject { |k| Kisayollar.anahtar(k["tus"]) == a })
+        when :superwhisper then superwhisper_yaz(ad, "")
         else return
         end
         # Yazılamadıysa (hata bildirildi) döngüde kalma.
-        return if Kisayollar.cakisma(tus, @degisken, @hypr, haric:)&.first(2) == [tur, ad]
+        return if tus_cakismasi(tus, haric, sw)&.first(2) == [tur, ad]
 
         bildir("#{Kisayollar.goster(tus)} artık “#{etiket}” için kullanılmıyor")
       end
+    end
+
+    # sw: düzenlenen Superwhisper işi. Onun kendi tuşları Hyprland'de bağlı görünür ama çakışma değildir.
+    def tus_cakismasi(tus, haric, sw = nil)
+      a = Kisayollar.anahtar(tus)
+      return if sw && a && a == Kisayollar.anahtar(@sw.al(sw))
+
+      c = Kisayollar.cakisma(tus, @degisken, @hypr, haric:, sw: @sw)
+      c unless sw && c&.first == :superwhisper && %w[hold toggle] - [sw, c[1]] == []
     end
 
     def kisayol_ekle
@@ -721,8 +812,11 @@ module HyprPadros
     end
 
     # Tuş birleşimini dinler. Hyprland'in kendi kısayolları bu sırada geçici olarak susturulur.
-    def tus_yakala(baslik, simdiki, haric: nil, kaldir: nil)
-      d = Adwaita::AlertDialog.new(baslik, "Yeni tuşlara SUPER, CTRL ya da ALT ile birlikte basın. İsterseniz aşağıya da yazabilirsiniz.")
+    def tus_yakala(baslik, simdiki, haric: nil, kaldir: nil, sw: nil)
+      duzelt = sw ? Superwhisper.method(:duzelt) : Kisayollar.method(:duzelt)
+      d = Adwaita::AlertDialog.new(baslik, if sw then "Yeni tuşa basın: F1-F24, sağdaki Ctrl, Alt ya da Super, ya da SUPER + B gibi bir birleşim."
+                                           else "Yeni tuşlara SUPER, CTRL ya da ALT ile birlikte basın. İsterseniz aşağıya da yazabilirsiniz."
+                                           end)
       giris = Adwaita::EntryRow.new
       giris.title = "Tuşlar (örneğin SUPER + B)"
       giris.text = simdiki.to_s
@@ -745,24 +839,30 @@ module HyprPadros
       d.add_response("tamam", "Kaydet")
       d.set_response_appearance("tamam", :suggested)
       bak = lambda do
-        duz = Kisayollar.duzelt(giris.text)
-        c = duz && Kisayollar.cakisma(duz, @degisken, @hypr, haric:)
-        uyari.text = if duz.nil? then giris.text.empty? ? "" : "Bu biçim tanınmadı."
+        duz = duzelt.call(giris.text)
+        c = duz && tus_cakismasi(duz, haric, sw)
+        uyari.text = if duz.nil?
+                       if giris.text.empty? then ""
+                       else sw ? "Superwhisper bu tuşu desteklemiyor. Harf, rakam, F1-F24, Space, Tab, Enter ve Escape olur." : "Bu biçim tanınmadı."
+                       end
                      elsif c.nil? then ""
+                     elsif c[0] == :sabit && sw then "Bu tuşlar buradan değiştirilemeyen bir kısayolda kullanılıyor (#{c[2]}). Başka bir tuş seçin."
                      elsif c[0] == :sabit then "Bu tuşlar buradan değiştirilemeyen bir kısayolda da var (#{c[2]}). Kaydederseniz ikisi birden çalışır."
                      else "Bu tuşlar şu an “#{c[2]}” için kullanılıyor. Kaydederseniz oradan kaldırılır."
                      end
         uyari.visible = !uyari.text.empty?
-        d.set_response_enabled("tamam", !duz.nil?)
+        d.set_response_enabled("tamam", !duz.nil? && !(sw && c&.first == :sabit))
       end
       giris.signal_connect("notify::text") { guvenli { bak.call } }
       bak.call
       dinle = Gtk::EventControllerKey.new
       dinle.propagation_phase = :capture
       tek_super = false
+      yalniz = nil # sw: tek başına basılan Ctrl/Alt/Shift/Super
       dinle.signal_connect("key-pressed") do |_, tus, kod, durum|
         tek_super = Gdk::Keyval.to_name(tus).to_s.start_with?("Super_")
-        ad = olaydan_kisayol(tus, kod, durum)
+        yalniz = yalniz.nil? && sw ? Superwhisper::YAN[Gdk::Keyval.to_name(tus)] : nil
+        ad = sw ? olaydan_superwhisper(tus, kod, durum) : olaydan_kisayol(tus, kod, durum)
         next false unless ad
 
         giris.text = ad
@@ -772,6 +872,8 @@ module HyprPadros
       dinle.signal_connect("key-released") do |_, tus, *_|
         giris.text = "SUPER + SUPER_L" if tek_super && haric == "kbLauncher" && Gdk::Keyval.to_name(tus) == "Super_L"
         tek_super = false
+        giris.text = yalniz if yalniz && yalniz == Superwhisper::YAN[Gdk::Keyval.to_name(tus)]
+        yalniz = nil
       end
       d.add_controller(dinle)
       yuzey = @pencere.surface
@@ -782,8 +884,8 @@ module HyprPadros
           case y
           when "kaldir" then kaldir.call
           when "tamam"
-            yeni = Kisayollar.duzelt(giris.text)
-            tusu_bosalt(yeni, haric)
+            yeni = duzelt.call(giris.text)
+            tusu_bosalt(yeni, haric) unless sw
             yield yeni
           end
         end
@@ -810,6 +912,19 @@ module HyprPadros
       # Shift basılıyken gelen simge (ör. "exclam") Hyprland'in beklediği ad değil; tuş kodu her düzende çalışır.
       ad = "code:#{kod}" if ad.empty? || ad.match?(/\AKP_/) || (mod.include?("SHIFT") && !ozel && !ad.match?(/\A([A-Z]|Return|Tab|space|Up|Down|Left|Right|Escape|BackSpace|Delete)\z/))
       Kisayollar.duzelt((mod + [ad]).join(" + "))
+    end
+
+    # Tek başına F tuşları ve Escape de olur; Shift'li rakam simge olarak geldiği için tuş kodundan okunur.
+    def olaydan_superwhisper(tus, kod, durum)
+      mod = MASKE.select { |_, m| durum.to_i.anybits?(m) }.keys
+      ad = Gdk::Keyval.to_name(tus).to_s
+      return if Superwhisper::YAN.key?(ad)
+
+      ad = "Tab" if ad == "ISO_Left_Tab"
+      ad = ((kod - 9) % 10).to_s if kod.between?(10, 19)
+      return if mod.empty? && !ad.match?(/\A(F\d+|Escape)\z/)
+
+      Superwhisper.duzelt((mod + [ad]).join("+")) || (mod - ["SHIFT"]).any? && (mod + [ad]).join("+") || nil
     end
 
     # --- Boşta kalınca ---

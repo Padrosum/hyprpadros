@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 require "open3"
-%w[kabuk degiskenler ekranlar kisayollar sayfalar denetim tema satirlar ozel].each { |d| require_relative d }
+%w[kabuk degiskenler ekranlar kisayollar superwhisper sayfalar denetim tema satirlar ozel].each { |d| require_relative d }
 
 module HyprPadros
   class Pencere
@@ -11,7 +11,8 @@ module HyprPadros
       @kabuk = Kabuk.new
       @hypr = Hypr.new
       @degisken = Degiskenler.new
-      @depolar = { kabuk: @kabuk, hypr: @hypr, degisken: @degisken }
+      @sw = Superwhisper.new(@hypr)
+      @depolar = { kabuk: @kabuk, hypr: @hypr, degisken: @degisken, superwhisper: @sw }
       @gecmis = []
       @tazele = {}
       @satir = {}
@@ -208,7 +209,7 @@ module HyprPadros
     end
 
     def hepsini_yenile
-      [@kabuk, @degisken].each(&:yukle)
+      [@kabuk, @degisken, @sw].each(&:yukle)
       acik = @simdiki
       @sayfalar.keys.each { |k| sayfayi_yenile(k) unless k == acik }
       @tazele.clear
